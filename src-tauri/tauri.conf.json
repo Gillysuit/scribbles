@@ -1,8 +1,8 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "Video Script Editor",
+  "productName": "Scribbles",
   "version": "0.1.0",
-  "identifier": "com.gil.video-script-editor",
+  "identifier": "com.gil.scribbles",
   "build": {
     "frontendDist": "../dist",
     "devUrl": "http://localhost:5183",
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "Video Script Editor",
+        "title": "Scribbles",
         "width": 1240,
         "height": 860,
         "minWidth": 560,

@@ -174,5 +174,5 @@ pub fn run() {
       read_image
     ])
     .run(tauri::generate_context!())
-    .expect("error while running the script editor");
+    .expect("error while running Scribbles");
 }

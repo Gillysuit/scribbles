@@ -1,12 +1,12 @@
 [package]
-name = "script-editor"
+name = "scribbles"
 version = "0.1.0"
 description = "Write a YouTube script in sections and see how long each one takes to read aloud."
 edition = "2024"
 rust-version = "1.92"
 
 [lib]
-name = "script_editor_lib"
+name = "scribbles_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]

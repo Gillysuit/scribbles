@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "app": "tauri dev",
-    "app:build": "tauri build"
+    "app:build": "tauri build",
+    "app:install": "tauri build && ditto \"src-tauri/target/release/bundle/macos/Scribbles.app\" ~/Applications/Scribbles.app"
   },
   "dependencies": {
     "@tauri-apps/api": "2.13.0",

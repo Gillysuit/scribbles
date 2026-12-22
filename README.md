@@ -1,4 +1,4 @@
-# Video Script Editor
+# Scribbles
 
 A small desktop app for writing YouTube scripts. It shows how long each part takes to read aloud, and where the video's first 30 seconds and first minute end.
 
@@ -51,10 +51,10 @@ npm install
 npm run app
 ```
 
-To build the app bundle, which lands in `src-tauri/target/release/bundle/macos`:
+To build the app and put it in `~/Applications`, where Spotlight and Raycast find it:
 
 ```bash
-npm run app:build
+npm run app:install
 ```
 
 `npm run dev` runs the same editor in a browser tab at http://localhost:5183. There it keeps scripts in the browser's local storage, and thumbnails only until the page reloads.

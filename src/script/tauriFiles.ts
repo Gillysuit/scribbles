@@ -26,7 +26,7 @@ export const tauriFiles: ScriptFiles = {
   write: (path, contents) => invoke<void>("write_script", { path, contents }),
   create: (folder, name, contents) => invoke<string>("create_script", { folder, name, contents }),
   rename: (path, newName) => invoke<string>("rename_script", { path, newName }),
-  confirm: (message) => confirm(message, { title: "Video Script Editor", kind: "warning" }),
+  confirm: (message) => confirm(message, { title: "Scribbles", kind: "warning" }),
   addThumbnails: async (folder) => {
     const picked = await open({
       multiple: true,
