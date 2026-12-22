@@ -48,8 +48,72 @@
   cursor: pointer;
 }
 
+/* The heading doubles as the switch that collapses the list. */
+.binder-toggle {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+  margin-left: -10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.binder-arrow {
+  width: 10px;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.binder-count {
+  margin-left: 6px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* A script row: the name opens it, the pin on the right keeps it in the collapsed list. */
+.binder-script {
+  display: flex;
+  align-items: center;
+}
+
+.binder-script .binder-row {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  padding-right: 4px;
+  color: inherit;
+}
+
+.binder-pin {
+  flex: none;
+  width: 22px;
+  height: 20px;
+  margin-right: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.binder-script:hover .binder-pin,
+.binder-pin:focus-visible {
+  opacity: 0.5;
+}
+
+.binder-pin[aria-pressed="true"],
+.binder-pin:hover {
+  opacity: 1;
+}
+
 /* The open script gets the full selection bar; the section in use gets a quiet tint. */
-.binder-script[aria-current="true"] {
+.binder-script.is-current {
   background: linear-gradient(var(--select-top), var(--select-bottom));
   color: var(--select-text);
 }

@@ -1,5 +1,6 @@
 import type { ScriptFile } from "../script/scriptFiles";
 import { formatTime } from "../script/timing";
+import { ScriptList } from "./ScriptList";
 
 export type BinderRow = {
   title: string;
@@ -9,6 +10,7 @@ export type BinderRow = {
 type BinderProps = {
   scripts: ScriptFile[];
   currentPath: string | null;
+  pinnedPaths: string[];
   /** The scripts folder's name, or null when the folder cannot be changed. */
   folderName: string | null;
   rows: BinderRow[];
@@ -16,6 +18,7 @@ type BinderProps = {
   wpm: number;
   onOpen: (path: string) => void;
   onNew: () => void;
+  onTogglePin: (path: string) => void;
   onChooseFolder: () => void;
   onSelect: (index: number) => void;
 };
@@ -26,26 +29,14 @@ export function Binder(props: BinderProps) {
 
   return (
     <nav className="binder" aria-label="Scripts and sections">
-      <div className="binder-heading">
-        <h2>Scripts</h2>
-        <button type="button" className="icon-button" aria-label="New script" onClick={props.onNew}>
-          +
-        </button>
-      </div>
-      <ul className="binder-list">
-        {scripts.map((script) => (
-          <li key={script.path}>
-            <button
-              type="button"
-              className="binder-row binder-script"
-              aria-current={script.path === currentPath ? "true" : undefined}
-              onClick={() => props.onOpen(script.path)}
-            >
-              <span className="binder-title">{script.name}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
+      <ScriptList
+        scripts={scripts}
+        currentPath={currentPath}
+        pinnedPaths={props.pinnedPaths}
+        onOpen={props.onOpen}
+        onNew={props.onNew}
+        onTogglePin={props.onTogglePin}
+      />
       {rows.length > 0 && (
         <>
           <div className="binder-heading">

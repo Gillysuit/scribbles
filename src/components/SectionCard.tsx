@@ -1,3 +1,4 @@
+import { sectionElementId } from "../script/focusSection";
 import type { Section } from "../script/scriptModel";
 import type { SectionPatch } from "../script/sectionEdits";
 import { formatTime, type MarkRange } from "../script/timing";
@@ -36,7 +37,7 @@ export function SectionCard(props: SectionCardProps) {
   const { section, name, words, seconds, startSeconds, ranges, onChange, onMove } = props;
 
   return (
-    <section className="section-card" id={`section-${section.id}`} onFocus={props.onActivate}>
+    <section className="section-card" id={sectionElementId(section.id)} onFocus={props.onActivate}>
       <header className="section-head">
         <span className="section-start" title="When this section starts in the video">
           {formatTime(startSeconds)}

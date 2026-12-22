@@ -1,7 +1,6 @@
+import { PLAIN_TEXT_ID } from "../script/focusSection";
 import { formatTime, type MarkRange } from "../script/timing";
 import { MarkedTextarea } from "./MarkedTextarea";
-
-export const PLAIN_TEXT_ID = "plain-text";
 
 type PlainPageProps = {
   body: string;

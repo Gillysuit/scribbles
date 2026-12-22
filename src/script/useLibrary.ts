@@ -13,7 +13,8 @@ export type Library = {
   refresh: () => Promise<void>;
   open: (path: string) => void;
   createScript: () => Promise<void>;
-  renameCurrent: (newName: string) => Promise<void>;
+  /** Renames the open script's file and returns its new path, or null if it could not. */
+  renameCurrent: (newName: string) => Promise<string | null>;
 };
 
 function unusedName(files: ScriptFile[]): string {
@@ -76,13 +77,16 @@ export function useLibrary(): Library {
 
   const renameCurrent = useCallback(
     async (newName: string) => {
-      if (currentPath === null) return;
+      if (currentPath === null) return null;
       try {
-        setCurrentPath(await scriptFiles.rename(currentPath, newName));
+        const renamed = await scriptFiles.rename(currentPath, newName);
+        setCurrentPath(renamed);
         setError(null);
         await refresh();
+        return renamed;
       } catch (caught) {
         setError(errorMessage(caught));
+        return null;
       }
     },
     [currentPath, refresh, setCurrentPath],

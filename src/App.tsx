@@ -3,15 +3,17 @@ import { Binder } from "./components/Binder";
 import { EmptyState } from "./components/EmptyState";
 import { FlashTest } from "./components/FlashTest";
 import { PackagingPanel } from "./components/PackagingPanel";
-import { PLAIN_TEXT_ID, PlainPage } from "./components/PlainPage";
+import { PlainPage } from "./components/PlainPage";
 import { SectionsView } from "./components/SectionsView";
 import { SummaryBar } from "./components/SummaryBar";
 import { ThemePicker } from "./components/ThemePicker";
 import { scriptFiles } from "./script/scriptFiles";
 import { sectionName } from "./script/scriptModel";
+import { focusSection } from "./script/focusSection";
 import { nameFromPath, scriptParts } from "./script/scriptParts";
 import { DEFAULT_WPM, openingRanges, partStats, secondsForWords } from "./script/timing";
 import { useLibrary } from "./script/useLibrary";
+import { usePins } from "./script/usePins";
 import { useScriptFile } from "./script/useScriptFile";
 import { isBoolean, isNumber, useStoredState } from "./script/useStoredState";
 import { useTheme } from "./theme/useTheme";
@@ -20,6 +22,7 @@ export function App() {
   const library = useLibrary();
   const file = useScriptFile(library.currentPath);
   const theme = useTheme();
+  const pins = usePins();
   const [wpm, setWpm] = useStoredState("video-script-editor.wpm", DEFAULT_WPM, isNumber);
   const [sidebarOpen, setSidebarOpen] = useStoredState("video-script-editor.sidebar", true, isBoolean);
   const [margins, setMargins] = useStoredState("video-script-editor.margins", true, isBoolean);
@@ -48,23 +51,19 @@ export function App() {
     await next();
   }
 
+  async function renameScript(name: string) {
+    const from = library.currentPath;
+    const to = await library.renameCurrent(name);
+    if (from !== null && to !== null) pins.rename(from, to);
+  }
+
   function setThumbnails(thumbnails: string[]) {
     file.edit((current) => ({ ...current, thumbnails }));
   }
 
   function showSection(index: number) {
     setActiveIndex(index);
-    if (doc === null) return;
-    if (mode === "plain") {
-      const textarea = document.getElementById(PLAIN_TEXT_ID);
-      if (!(textarea instanceof HTMLTextAreaElement)) return;
-      textarea.focus();
-      textarea.setSelectionRange(parts[index].start, parts[index].start);
-      return;
-    }
-    const card = document.getElementById(`section-${doc.sections[index].id}`);
-    card?.scrollIntoView({ block: "start", behavior: "smooth" });
-    card?.querySelector("textarea")?.focus({ preventScroll: true });
+    if (doc !== null) focusSection(doc, mode, parts[index].start, index);
   }
 
   function mainContent() {
@@ -128,7 +127,7 @@ export function App() {
         totalWords={totalWords}
         totalSeconds={secondsForWords(totalWords, wpm)}
         scriptText={scriptText}
-        onRename={(name) => void leaveScript(() => library.renameCurrent(name))}
+        onRename={(name) => void leaveScript(() => renameScript(name))}
         onToggleSidebar={() => setSidebarOpen(!sidebarOpen)}
         onModeChange={file.setMode}
         onToggleMargins={() => setMargins(!margins)}
@@ -155,6 +154,8 @@ export function App() {
         <Binder
           scripts={library.files}
           currentPath={library.currentPath}
+          pinnedPaths={pins.pinned}
+          onTogglePin={pins.toggle}
           folderName={
             scriptFiles.defaultFolder === null && library.folder !== null
               ? nameFromPath(library.folder)
