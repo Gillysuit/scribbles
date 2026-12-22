@@ -33,9 +33,9 @@ export function SectionsView({ sections, stats, wpm, onEdit, onActivate }: Secti
           seconds={secondsForWords(stats[index].words, wpm)}
           startSeconds={secondsForWords(stats[index].wordsBefore, wpm)}
           ranges={openingRanges(section.text, stats[index].wordsBefore, wpm)}
-          isFirst={index === 0}
-          isLast={index === sections.length - 1}
-          isOnly={sections.length === 1}
+          isIntro={index === 0}
+          canMoveUp={index > 1}
+          canMoveDown={index < sections.length - 1}
           onChange={(patch) => onEdit((current) => updateSection(current, section.id, patch))}
           onMove={(direction) => onEdit((current) => moveSection(current, section.id, direction))}
           onRemove={() => void handleRemove(section, index)}

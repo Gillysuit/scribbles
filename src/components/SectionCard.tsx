@@ -13,9 +13,10 @@ type SectionCardProps = {
   seconds: number;
   startSeconds: number;
   ranges: MarkRange[];
-  isFirst: boolean;
-  isLast: boolean;
-  isOnly: boolean;
+  /** The first section. It stays first, so it has no move or delete buttons. */
+  isIntro: boolean;
+  canMoveUp: boolean;
+  canMoveDown: boolean;
   onChange: (patch: SectionPatch) => void;
   onMove: (direction: -1 | 1) => void;
   onRemove: () => void;
@@ -80,35 +81,36 @@ export function SectionCard(props: SectionCardProps) {
           />
           Done
         </label>
-        <span className="section-actions">
-          <button
-            type="button"
-            className="icon-button"
-            aria-label={`Move ${name} up`}
-            disabled={props.isFirst}
-            onClick={() => onMove(-1)}
-          >
-            ↑
-          </button>
-          <button
-            type="button"
-            className="icon-button"
-            aria-label={`Move ${name} down`}
-            disabled={props.isLast}
-            onClick={() => onMove(1)}
-          >
-            ↓
-          </button>
-          <button
-            type="button"
-            className="icon-button"
-            aria-label={`Delete ${name}`}
-            disabled={props.isOnly}
-            onClick={props.onRemove}
-          >
-            ✕
-          </button>
-        </span>
+        {!props.isIntro && (
+          <span className="section-actions">
+            <button
+              type="button"
+              className="icon-button"
+              aria-label={`Move ${name} up`}
+              disabled={!props.canMoveUp}
+              onClick={() => onMove(-1)}
+            >
+              ↑
+            </button>
+            <button
+              type="button"
+              className="icon-button"
+              aria-label={`Move ${name} down`}
+              disabled={!props.canMoveDown}
+              onClick={() => onMove(1)}
+            >
+              ↓
+            </button>
+            <button
+              type="button"
+              className="icon-button"
+              aria-label={`Delete ${name}`}
+              onClick={props.onRemove}
+            >
+              ✕
+            </button>
+          </span>
+        )}
       </header>
       {!collapsed && (
         <>

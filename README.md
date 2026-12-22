@@ -10,6 +10,7 @@ Scripts are plain markdown files in a folder you choose. Pick a folder inside yo
 - **Plain view.** The whole script as one markdown page. A line starting with `## ` begins a section, and text before the first one is the intro.
 - **Opening tint.** The words in the first 30 seconds are tinted one color and the words up to 1:00 another, in both views.
 - **Margins.** Centers the text in a column, like a document. Off, the pages use the full width.
+- **Reordering.** The arrows on a section move it up or down. The intro stays first: it cannot be moved or deleted, and nothing moves above it.
 - **Done and fold.** Each section has a Done tick and a fold arrow, like "Viewed" on a code review. Ticking Done folds the section; you can also fold one without ticking it.
 - **Sidebar.** The scripts in the folder, then the open script's sections with their times. Click the Scripts heading to show only the open script and the ones you have pinned. The button at the left of the toolbar hides the sidebar.
 - **Complete.** The button under the script moves its file, and its thumbnails, to a completed folder you pick once.
