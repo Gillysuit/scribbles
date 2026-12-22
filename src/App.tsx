@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Binder } from "./components/Binder";
-import { EmptyState } from "./components/EmptyState";
+import { CompleteBar } from "./components/CompleteBar";
 import { FlashTest } from "./components/FlashTest";
+import { NoScript } from "./components/NoScript";
 import { PackagingPanel } from "./components/PackagingPanel";
 import { PlainPage } from "./components/PlainPage";
 import { SectionsView } from "./components/SectionsView";
@@ -12,6 +13,7 @@ import { sectionName } from "./script/scriptModel";
 import { focusSection } from "./script/focusSection";
 import { nameFromPath, scriptParts } from "./script/scriptParts";
 import { DEFAULT_WPM, openingRanges, partStats, secondsForWords } from "./script/timing";
+import { useCompletion } from "./script/useCompletion";
 import { useLibrary } from "./script/useLibrary";
 import { usePins } from "./script/usePins";
 import { useScriptFile } from "./script/useScriptFile";
@@ -23,6 +25,7 @@ export function App() {
   const file = useScriptFile(library.currentPath);
   const theme = useTheme();
   const pins = usePins();
+  const completion = useCompletion(library, file.flush);
   const [wpm, setWpm] = useStoredState("video-script-editor.wpm", DEFAULT_WPM, isNumber);
   const [sidebarOpen, setSidebarOpen] = useStoredState("video-script-editor.sidebar", true, isBoolean);
   const [margins, setMargins] = useStoredState("video-script-editor.margins", true, isBoolean);
@@ -57,6 +60,12 @@ export function App() {
     if (from !== null && to !== null) pins.rename(from, to);
   }
 
+  async function completeScript() {
+    if (doc === null) return;
+    const moved = await completion.complete(doc);
+    if (moved && pins.pinned.includes(doc.path)) pins.toggle(doc.path);
+  }
+
   function setThumbnails(thumbnails: string[]) {
     file.edit((current) => ({ ...current, thumbnails }));
   }
@@ -67,24 +76,14 @@ export function App() {
   }
 
   function mainContent() {
-    if (library.folder === null) {
-      return (
-        <EmptyState
-          title="Choose your scripts folder"
-          detail="Each script is saved there as a markdown file. Pick a folder inside your Obsidian vault and it will sync with the rest of your notes."
-          actionLabel="Choose folder…"
-          onAction={() => void library.chooseFolder()}
-        />
-      );
-    }
     if (doc === null) {
-      if (file.loadError === null && library.files.length > 0) return null;
       return (
-        <EmptyState
-          title={file.loadError === null ? "No scripts here yet" : "Could not open that script"}
-          detail={file.loadError ?? "Start one and it is saved in this folder as you type."}
-          actionLabel="New script"
-          onAction={() => void leaveScript(library.createScript)}
+        <NoScript
+          hasFolder={library.folder !== null}
+          hasScripts={library.files.length > 0}
+          loadError={file.loadError}
+          onChooseFolder={() => void library.chooseFolder()}
+          onNewScript={() => void leaveScript(library.createScript)}
         />
       );
     }
@@ -187,6 +186,13 @@ export function App() {
           />
         )}
         {mainContent()}
+        {doc !== null && (
+          <CompleteBar
+            doneFolderName={completion.doneFolder === null ? null : nameFromPath(completion.doneFolder)}
+            onComplete={() => void completeScript()}
+            onChooseFolder={() => void completion.chooseDoneFolder()}
+          />
+        )}
       </main>
       {flashOpen && doc !== null && library.folder !== null && doc.thumbnails.length > 0 && (
         <FlashTest

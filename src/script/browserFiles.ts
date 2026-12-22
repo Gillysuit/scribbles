@@ -6,6 +6,7 @@ import type { ScriptFiles } from "./scriptFiles";
  */
 
 const STORAGE_KEY = "video-script-editor.files.v1";
+const COMPLETED_KEY = "video-script-editor.completed.v1";
 
 type StoredFile = { contents: string; modifiedMs: number };
 
@@ -20,10 +21,10 @@ function isStoredFile(value: unknown): value is StoredFile {
   );
 }
 
-function loadAll(): Map<string, StoredFile> {
+function loadAll(key = STORAGE_KEY): Map<string, StoredFile> {
   const files = new Map<string, StoredFile>();
   try {
-    const parsed: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "{}");
+    const parsed: unknown = JSON.parse(localStorage.getItem(key) ?? "{}");
     if (typeof parsed !== "object" || parsed === null) return files;
     for (const [name, file] of Object.entries(parsed)) {
       if (isStoredFile(file)) files.set(name, file);
@@ -34,8 +35,8 @@ function loadAll(): Map<string, StoredFile> {
   return files;
 }
 
-function saveAll(files: Map<string, StoredFile>): void {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(Object.fromEntries(files)));
+function saveAll(files: Map<string, StoredFile>, key = STORAGE_KEY): void {
+  localStorage.setItem(key, JSON.stringify(Object.fromEntries(files)));
 }
 
 /** Thumbnails picked in a browser tab last until the page reloads. */
@@ -55,7 +56,7 @@ function pickImageFiles(): Promise<File[]> {
 
 export const browserFiles: ScriptFiles = {
   defaultFolder: "Browser storage",
-  pickFolder: async () => "Browser storage",
+  pickFolder: async (purpose) => (purpose === "scripts" ? "Browser storage" : "Completed"),
   list: async () =>
     [...loadAll()]
       .map(([name, file]) => ({ name, path: name, modifiedMs: file.modifiedMs }))
@@ -86,6 +87,18 @@ export const browserFiles: ScriptFiles = {
     files.set(newName, file);
     saveAll(files);
     return newName;
+  },
+  move: async (path) => {
+    const files = loadAll();
+    const completed = loadAll(COMPLETED_KEY);
+    const file = files.get(path);
+    if (file === undefined) throw new Error(`${path} does not exist`);
+    if (completed.has(path)) throw new Error(`Completed already has a script named ${path}`);
+    files.delete(path);
+    completed.set(path, file);
+    saveAll(files);
+    saveAll(completed, COMPLETED_KEY);
+    return path;
   },
   confirm: async (message) => window.confirm(message),
   addThumbnails: async () => {

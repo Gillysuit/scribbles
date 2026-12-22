@@ -11,7 +11,8 @@ Scripts are plain markdown files in a folder you choose. Pick a folder inside yo
 - **Opening tint.** The words in the first 30 seconds are tinted one color and the words up to 1:00 another, in both views.
 - **Margins.** Centers the text in a column, like a document. Off, the pages use the full width.
 - **Done and fold.** Each section has a Done tick and a fold arrow, like "Viewed" on a code review. Ticking Done folds the section; you can also fold one without ticking it.
-- **Sidebar.** The scripts in the folder, then the open script's sections with their times. The button at the left of the toolbar hides it.
+- **Sidebar.** The scripts in the folder, then the open script's sections with their times. Click the Scripts heading to show only the open script and the ones you have pinned. The button at the left of the toolbar hides the sidebar.
+- **Complete.** The button under the script moves its file, and its thumbnails, to a completed folder you pick once.
 - **Thumbnail and title.** A panel pinned above the script holds thumbnail images and title options, with a primary of each. The flash test shows a thumbnail for one second and asks whether the video's idea came through.
 - **Themes.** Twenty themes, Auto (follows the system's light or dark setting), and your own colors.
 - **Pace.** Reading time uses 160 words a minute, measured from three finished videos. Change it in the toolbar.
@@ -73,10 +74,14 @@ npm test
 npm run typecheck
 ```
 
+```bash
+cd src-tauri && cargo test
+```
+
 ## Layout
 
 - `src/script`: the script model, the markdown format (`markdown.ts`, `frontmatter.ts`), word timing (`timing.ts`), and loading and saving (`useLibrary.ts`, `useScriptFile.ts`).
 - `src/script/scriptFiles.ts`: the one interface to storage. `tauriFiles.ts` is real files; `browserFiles.ts` is the browser stand-in.
 - `src/components`: the toolbar, sidebar, section pages, plain page, thumbnail panel and theme picker.
 - `src/theme`: the themes. A theme is six colors; `src/styles/tokens.css` mixes every other color from them.
-- `src-tauri/src/lib.rs`: the desktop shell. Its commands are the only code that touches the disk.
+- `src-tauri/src`: the desktop shell. The commands in `scripts.rs` and `thumbnails.rs` are the only code that touches the disk.

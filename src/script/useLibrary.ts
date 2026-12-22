@@ -12,6 +12,8 @@ export type Library = {
   chooseFolder: () => Promise<void>;
   refresh: () => Promise<void>;
   open: (path: string) => void;
+  /** Moves the open script to another folder and closes it. Returns whether it moved. */
+  moveCurrent: (destinationFolder: string, thumbnails: string[]) => Promise<boolean>;
   createScript: () => Promise<void>;
   /** Renames the open script's file and returns its new path, or null if it could not. */
   renameCurrent: (newName: string) => Promise<string | null>;
@@ -56,7 +58,7 @@ export function useLibrary(): Library {
   }, [refresh]);
 
   const chooseFolder = useCallback(async () => {
-    const picked = await scriptFiles.pickFolder();
+    const picked = await scriptFiles.pickFolder("scripts");
     if (picked === null || picked === folder) return;
     setCurrentPath(null);
     setFolder(picked);
@@ -92,6 +94,24 @@ export function useLibrary(): Library {
     [currentPath, refresh, setCurrentPath],
   );
 
+  const moveCurrent = useCallback(
+    async (destinationFolder: string, thumbnails: string[]) => {
+      if (currentPath === null) return false;
+      try {
+        await scriptFiles.move(currentPath, destinationFolder, thumbnails);
+        // Drop it from the list in the same step, so the next script to open is one that is still here.
+        setFiles((current) => current.filter((file) => file.path !== currentPath));
+        setCurrentPath(null);
+        setError(null);
+        return true;
+      } catch (caught) {
+        setError(errorMessage(caught));
+        return false;
+      }
+    },
+    [currentPath, setCurrentPath],
+  );
+
   return {
     folder,
     files,
@@ -102,5 +122,6 @@ export function useLibrary(): Library {
     open: setCurrentPath,
     createScript,
     renameCurrent,
+    moveCurrent,
   };
 }

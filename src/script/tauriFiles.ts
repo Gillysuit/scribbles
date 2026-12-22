@@ -13,11 +13,14 @@ const IMAGE_TYPES: Record<string, string> = {
 /** Scripts as markdown files on disk, through the commands in src-tauri/src/lib.rs. */
 export const tauriFiles: ScriptFiles = {
   defaultFolder: null,
-  pickFolder: async () => {
+  pickFolder: async (purpose) => {
     const picked = await open({
       directory: true,
       multiple: false,
-      title: "Choose the folder for your scripts",
+      title:
+        purpose === "scripts"
+          ? "Choose the folder for your scripts"
+          : "Choose the folder for completed scripts",
     });
     return typeof picked === "string" ? picked : null;
   },
@@ -26,6 +29,8 @@ export const tauriFiles: ScriptFiles = {
   write: (path, contents) => invoke<void>("write_script", { path, contents }),
   create: (folder, name, contents) => invoke<string>("create_script", { folder, name, contents }),
   rename: (path, newName) => invoke<string>("rename_script", { path, newName }),
+  move: (path, destinationFolder, thumbnails) =>
+    invoke<string>("move_script", { path, destination: destinationFolder, thumbnails }),
   confirm: (message) => confirm(message, { title: "Scribbles", kind: "warning" }),
   addThumbnails: async (folder) => {
     const picked = await open({
