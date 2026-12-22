@@ -1,0 +1,77 @@
+.binder {
+  overflow-y: auto;
+  padding: 8px 0 12px;
+  background: var(--sidebar);
+  border-right: 1px solid var(--hairline);
+}
+
+.binder-heading {
+  margin: 6px 12px 3px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-shadow: 0 1px 0 var(--highlight);
+}
+
+.binder-list,
+.binder-legend {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+}
+
+.binder-row,
+.binder-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 4px 12px 4px 18px;
+}
+
+.binder-row {
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.binder-row[aria-current="true"] {
+  background: linear-gradient(var(--select-top), var(--select-bottom));
+  color: #ffffff;
+}
+
+.binder-row:focus-visible {
+  outline-offset: -2px;
+}
+
+.binder-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.binder-time {
+  margin-left: auto;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.binder-row[aria-current="true"] .binder-time {
+  color: rgb(255 255 255 / 0.85);
+}
+
+.binder-legend li {
+  color: var(--muted);
+}
+
+@media (max-width: 760px) {
+  .binder {
+    display: none;
+  }
+}

@@ -1,0 +1,109 @@
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  padding: 12px 14px 40px;
+}
+
+/* One page: a title strip, the text, and a status strip. */
+.section-card {
+  flex: none;
+  background: var(--paper);
+  border: 1px solid var(--card-border);
+  border-radius: 5px;
+  box-shadow: 0 1px 2px var(--shadow);
+  scroll-margin-top: 12px;
+}
+
+.section-card:focus-within {
+  border-color: var(--accent);
+}
+
+.section-head,
+.section-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 3px 8px;
+  background: linear-gradient(var(--strip-top), var(--strip-bottom));
+}
+
+.section-head {
+  border-bottom: 1px solid var(--card-border);
+  border-radius: 4px 4px 0 0;
+  box-shadow: inset 0 1px 0 var(--highlight);
+}
+
+.section-foot {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--card-border);
+  border-radius: 0 0 4px 4px;
+  color: var(--muted);
+}
+
+.section-start {
+  min-width: 2.8em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.section-title {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.section-title:hover,
+.section-title:focus {
+  background: var(--inset);
+  border-color: var(--card-border);
+}
+
+.section-actions {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.section-stats {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.section-stats strong {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.section-target,
+.section-target label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.section-target .number-field {
+  width: 4em;
+}
+
+.chip {
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  padding: 0 8px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.chip-over {
+  color: var(--over);
+  border-color: var(--over-border);
+}
+
+.add-section {
+  align-self: flex-start;
+}

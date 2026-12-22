@@ -1,0 +1,59 @@
+/* The text area, with the opening tint drawn by a copy of the text behind it. */
+
+.marked {
+  display: grid;
+  min-height: 7em;
+  font-family: var(--text-font);
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+.marked-backdrop,
+.marked textarea {
+  grid-area: 1 / 1;
+  margin: 0;
+  padding: 12px 18px;
+  border: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.marked-backdrop {
+  color: transparent;
+  pointer-events: none;
+  user-select: none;
+}
+
+.marked textarea {
+  display: block;
+  width: 100%;
+  height: 100%;
+  resize: none;
+  overflow: hidden;
+  background: transparent;
+  color: var(--text);
+  outline: none;
+}
+
+.marked textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+.mark-first30,
+.mark-first60 {
+  border-radius: 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.mark-first30 {
+  background: var(--mark-first30);
+}
+
+.mark-first60 {
+  background: var(--mark-first60);
+}
