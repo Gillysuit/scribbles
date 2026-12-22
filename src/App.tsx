@@ -164,6 +164,7 @@ export function App() {
           rows={parts.map((part, index) => ({
             title: sectionName(part.title, index),
             seconds: secondsForWords(stats[index].words, wpm),
+            done: part.done,
           }))}
           activeIndex={activeIndex}
           wpm={wpm}

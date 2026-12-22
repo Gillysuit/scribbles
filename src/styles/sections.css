@@ -66,6 +66,39 @@
   gap: 2px;
 }
 
+.section-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.section-done input {
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* A done section steps back; a folded one is just its header strip. */
+.section-card.is-done .section-title {
+  color: var(--muted);
+}
+
+.section-card.is-done .section-done {
+  color: var(--text);
+}
+
+.section-card.is-collapsed .section-head {
+  border-bottom: 0;
+  border-radius: 4px;
+}
+
+.section-head .section-stats {
+  color: var(--muted);
+}
+
 .section-stats {
   display: inline-flex;
   align-items: baseline;

@@ -2,6 +2,7 @@ import { joinFrontmatter, splitFrontmatter } from "./frontmatter";
 import {
   defaultTargetMinutes,
   newSection,
+  sectionName,
   type Script,
   type Section,
 } from "./scriptModel";
@@ -39,11 +40,23 @@ export function bodyRegions(body: string): BodyRegion[] {
   return hasLeadingText || regions.length === 1 ? regions : regions.slice(1);
 }
 
-export function sectionsFromBody(body: string, targets: number[]): Section[] {
-  return bodyRegions(body).map((region, index) => ({
-    ...newSection(region.title, targets[index] ?? defaultTargetMinutes(index)),
-    text: body.slice(region.start, region.end).trim(),
-  }));
+/** The names of the sections that are ticked off as done, as the file records them. */
+export function doneSectionNames(sections: Section[]): string[] {
+  return sections.flatMap((section, index) =>
+    section.done ? [sectionName(section.title.trim(), index)] : [],
+  );
+}
+
+export function sectionsFromBody(body: string, targets: number[], doneNames: string[] = []): Section[] {
+  return bodyRegions(body).map((region, index) => {
+    const done = doneNames.includes(sectionName(region.title, index));
+    return {
+      ...newSection(region.title, targets[index] ?? defaultTargetMinutes(index)),
+      text: body.slice(region.start, region.end).trim(),
+      done,
+      collapsed: done,
+    };
+  });
 }
 
 /** A first section with no title and no text leaves nothing in the file, so it is not written. */
@@ -65,7 +78,7 @@ export function bodyFromSections(sections: Section[]): string {
 export function parseScript(markdown: string): Script {
   const { body, frontmatter } = splitFrontmatter(markdown);
   return {
-    sections: sectionsFromBody(body, frontmatter.targets),
+    sections: sectionsFromBody(body, frontmatter.targets, frontmatter.doneSections),
     titles: frontmatter.titles,
     thumbnails: frontmatter.thumbnails,
     extraFrontmatter: frontmatter.extra,
@@ -82,6 +95,7 @@ export function serializeScript(script: Script, plainBody?: string): string {
     targets: written.map((section) => section.targetMinutes),
     titles: script.titles,
     thumbnails: script.thumbnails,
+    doneSections: doneSectionNames(written),
     extra: script.extraFrontmatter,
   };
   return joinFrontmatter(frontmatter, plainBody ?? bodyFromSections(script.sections));

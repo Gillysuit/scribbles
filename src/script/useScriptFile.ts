@@ -1,5 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { bodyFromSections, parseScript, sectionsFromBody, serializeScript } from "./markdown";
+import {
+  bodyFromSections,
+  doneSectionNames,
+  parseScript,
+  sectionsFromBody,
+  serializeScript,
+} from "./markdown";
 import { splitFrontmatter } from "./frontmatter";
 import { errorMessage, scriptFiles } from "./scriptFiles";
 import type { Script, Section } from "./scriptModel";
@@ -52,6 +58,11 @@ export function useScriptFile(path: string | null) {
     if (!dirty.current || current.doc === null) return;
     const markdown = markdownFromDoc(current.doc, current.mode);
     dirty.current = false;
+    // Folding a section changes nothing in the file, so there is nothing to write.
+    if (markdown === savedMarkdown.current) {
+      setSaveState("saved");
+      return;
+    }
     try {
       await scriptFiles.write(current.doc.path, markdown);
       savedMarkdown.current = markdown;
@@ -130,7 +141,8 @@ export function useScriptFile(path: string | null) {
         if (current === null) return null;
         if (next === "plain") return { ...current, plainBody: bodyFromSections(current.sections) };
         const targets = current.sections.map((section) => section.targetMinutes);
-        return { ...current, sections: sectionsFromBody(current.plainBody, targets) };
+        const done = doneSectionNames(current.sections);
+        return { ...current, sections: sectionsFromBody(current.plainBody, targets, done) };
       });
       setStoredMode(next);
     },

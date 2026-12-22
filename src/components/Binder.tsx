@@ -5,6 +5,7 @@ import { ScriptList } from "./ScriptList";
 export type BinderRow = {
   title: string;
   seconds: number;
+  done: boolean;
 };
 
 type BinderProps = {
@@ -52,6 +53,7 @@ export function Binder(props: BinderProps) {
                   onClick={() => props.onSelect(index)}
                 >
                   <span className="binder-title">{row.title}</span>
+                  {row.done && <span className="binder-done" title="Done">✓</span>}
                   <span className="binder-time">{formatTime(row.seconds)}</span>
                 </button>
               </li>

@@ -35,10 +35,31 @@ function targetChip(seconds: number, targetSeconds: number) {
 
 export function SectionCard(props: SectionCardProps) {
   const { section, name, words, seconds, startSeconds, ranges, onChange, onMove } = props;
+  const { done, collapsed } = section;
+  const stats = (
+    <span className="section-stats">
+      <strong>{formatTime(seconds)}</strong>
+      {words.toLocaleString()} {words === 1 ? "word" : "words"}
+    </span>
+  );
+  const classes = ["section-card", done ? "is-done" : "", collapsed ? "is-collapsed" : ""];
 
   return (
-    <section className="section-card" id={sectionElementId(section.id)} onFocus={props.onActivate}>
+    <section
+      className={classes.join(" ").trim()}
+      id={sectionElementId(section.id)}
+      onFocus={props.onActivate}
+    >
       <header className="section-head">
+        <button
+          type="button"
+          className="icon-button"
+          aria-expanded={!collapsed}
+          aria-label={collapsed ? `Unfold ${name}` : `Fold ${name}`}
+          onClick={() => onChange({ collapsed: !collapsed })}
+        >
+          {collapsed ? "▸" : "▾"}
+        </button>
         <span className="section-start" title="When this section starts in the video">
           {formatTime(startSeconds)}
         </span>
@@ -49,6 +70,16 @@ export function SectionCard(props: SectionCardProps) {
           placeholder={name}
           onChange={(event) => onChange({ title: event.target.value })}
         />
+        {collapsed && stats}
+        {/* Like "Viewed" on a code review: ticking it folds the section, and it can be unfolded again. */}
+        <label className="section-done">
+          <input
+            type="checkbox"
+            checked={done}
+            onChange={(event) => onChange({ done: event.target.checked, collapsed: event.target.checked })}
+          />
+          Done
+        </label>
         <span className="section-actions">
           <button
             type="button"
@@ -79,34 +110,35 @@ export function SectionCard(props: SectionCardProps) {
           </button>
         </span>
       </header>
-      <MarkedTextarea
-        label={`${name} text`}
-        value={section.text}
-        ranges={ranges}
-        placeholder="Write this section…"
-        onChange={(text) => onChange({ text })}
-      />
-      <footer className="section-foot">
-        <span className="section-stats">
-          <strong>{formatTime(seconds)}</strong>
-          {words.toLocaleString()} {words === 1 ? "word" : "words"}
-        </span>
-        <span className="section-target">
-          {words > 0 && targetChip(seconds, section.targetMinutes * 60)}
-          <label>
-            Aim
-            <NumberField
-              label={`Target minutes for ${name}`}
-              value={section.targetMinutes}
-              min={0.25}
-              max={60}
-              step={0.5}
-              onCommit={(targetMinutes) => onChange({ targetMinutes })}
-            />
-            min
-          </label>
-        </span>
-      </footer>
+      {!collapsed && (
+        <>
+          <MarkedTextarea
+            label={`${name} text`}
+            value={section.text}
+            ranges={ranges}
+            placeholder="Write this section…"
+            onChange={(text) => onChange({ text })}
+          />
+          <footer className="section-foot">
+            {stats}
+            <span className="section-target">
+              {words > 0 && targetChip(seconds, section.targetMinutes * 60)}
+              <label>
+                Aim
+                <NumberField
+                  label={`Target minutes for ${name}`}
+                  value={section.targetMinutes}
+                  min={0.25}
+                  max={60}
+                  step={0.5}
+                  onCommit={(targetMinutes) => onChange({ targetMinutes })}
+                />
+                min
+              </label>
+            </span>
+          </footer>
+        </>
+      )}
     </section>
   );
 }

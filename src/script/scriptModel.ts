@@ -5,6 +5,10 @@ export type Section = {
   text: string;
   /** A heads-up length for the section, not a limit. */
   targetMinutes: number;
+  /** Ticked off as finished. Saved in the file. */
+  done: boolean;
+  /** Folded down to its header. Not saved: a section starts folded when it is done. */
+  collapsed: boolean;
 };
 
 export type Script = {
@@ -26,7 +30,7 @@ export function defaultTargetMinutes(index: number): number {
 }
 
 export function newSection(title: string, targetMinutes: number): Section {
-  return { id: crypto.randomUUID(), title, text: "", targetMinutes };
+  return { id: crypto.randomUUID(), title, text: "", targetMinutes, done: false, collapsed: false };
 }
 
 export function defaultScript(): Script {

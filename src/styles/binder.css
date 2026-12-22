@@ -134,6 +134,10 @@
   white-space: nowrap;
 }
 
+.binder-done {
+  color: var(--accent);
+}
+
 .binder-time {
   margin-left: auto;
   color: var(--muted);

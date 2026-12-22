@@ -1,7 +1,7 @@
 import { defaultTargetMinutes } from "./scriptModel";
 
 /**
- * The top of a script file. This app owns three keys and leaves every other
+ * The top of a script file. This app owns four keys and leaves every other
  * line exactly as it found it:
  *
  *   section-minutes: [1, 5]      target length per section, when not the default
@@ -9,11 +9,14 @@ import { defaultTargetMinutes } from "./scriptModel";
  *     - "Why your first minute decides everything"
  *   thumbnails:                  image paths inside the scripts folder, primary first
  *     - "thumbnails/meeting.png"
+ *   done-sections:               the names of the sections ticked off as done
+ *     - "Intro"
  */
 export type Frontmatter = {
   targets: number[];
   titles: string[];
   thumbnails: string[];
+  doneSections: string[];
   /** Lines this app does not own, in their original order. */
   extra: string[];
 };
@@ -21,12 +24,13 @@ export type Frontmatter = {
 const MINUTES = "section-minutes";
 const TITLES = "titles";
 const THUMBNAILS = "thumbnails";
-const OWNED_KEYS = new Set([MINUTES, TITLES, THUMBNAILS]);
+const DONE = "done-sections";
+const OWNED_KEYS = new Set([MINUTES, TITLES, THUMBNAILS, DONE]);
 const KEY_LINE = /^([A-Za-z][\w-]*):\s*(.*)$/;
 const LIST_ITEM = /^\s*-\s+(.*)$/;
 
 export function emptyFrontmatter(): Frontmatter {
-  return { targets: [], titles: [], thumbnails: [], extra: [] };
+  return { targets: [], titles: [], thumbnails: [], doneSections: [], extra: [] };
 }
 
 function parseValue(raw: string): string {
@@ -84,6 +88,7 @@ export function splitFrontmatter(markdown: string): { body: string; frontmatter:
       targets,
       titles: owned.get(TITLES) ?? [],
       thumbnails: owned.get(THUMBNAILS) ?? [],
+      doneSections: owned.get(DONE) ?? [],
       extra,
     },
   };
@@ -97,10 +102,11 @@ function blockList(key: string, items: string[]): string[] {
 
 /** Puts the frontmatter back on top of a body. Writes none when there is nothing to say. */
 export function joinFrontmatter(frontmatter: Frontmatter, body: string): string {
-  const { targets, titles, thumbnails, extra } = frontmatter;
+  const { targets, titles, thumbnails, doneSections, extra } = frontmatter;
   const lines = [...extra];
   const custom = targets.some((minutes, index) => minutes !== defaultTargetMinutes(index));
   if (custom) lines.push(`${MINUTES}: [${targets.join(", ")}]`);
   lines.push(...blockList(TITLES, titles), ...blockList(THUMBNAILS, thumbnails));
+  lines.push(...blockList(DONE, doneSections));
   return lines.length === 0 ? body : `---\n${lines.join("\n")}\n---\n\n${body}`;
 }

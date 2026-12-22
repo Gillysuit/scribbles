@@ -7,17 +7,25 @@ export type ScriptPart = {
   text: string;
   /** Where the text starts inside the plain view's body. Always 0 in sections view. */
   start: number;
+  /** Ticked off as done. Only known in sections view. */
+  done: boolean;
 };
 
 /** The script's sections, read from whichever representation the current view edits. */
 export function scriptParts(doc: ScriptDoc, mode: ViewMode): ScriptPart[] {
   if (mode === "sections") {
-    return doc.sections.map((section) => ({ title: section.title, text: section.text, start: 0 }));
+    return doc.sections.map((section) => ({
+      title: section.title,
+      text: section.text,
+      start: 0,
+      done: section.done,
+    }));
   }
   return bodyRegions(doc.plainBody).map((region) => ({
     title: region.title,
     text: doc.plainBody.slice(region.start, region.end),
     start: region.start,
+    done: false,
   }));
 }
 

@@ -78,7 +78,7 @@ describe("serializeScript", () => {
 
   it("leaves out a blank untitled first section and its target", () => {
     const script = parseScript("## B\n\ntwo\n");
-    script.sections.unshift({ id: "x", title: "", text: " ", targetMinutes: 9 });
+    script.sections.unshift({ ...script.sections[0], id: "x", title: "", text: " ", targetMinutes: 9 });
     expect(serializeScript(script)).toBe("## B\n\ntwo\n");
   });
 });
@@ -139,5 +139,27 @@ describe("titles and thumbnails", () => {
   it("keeps the typed body in plain view", () => {
     const script = parseScript(markdown);
     expect(serializeScript(script, "Typed   as is\n")).toContain("---\n\nTyped   as is\n");
+  });
+});
+
+describe("done sections", () => {
+  const markdown = '---\ndone-sections:\n  - "Intro"\n  - "Part two"\n---\n\nHook.\n\n## Part one\n\nA.\n\n## Part two\n\nB.\n';
+
+  it("reads which sections are done, and starts them folded", () => {
+    const { sections } = parseScript(markdown);
+    expect(sections.map((section) => section.done)).toEqual([true, false, true]);
+    expect(sections.map((section) => section.collapsed)).toEqual([true, false, true]);
+  });
+
+  it("writes them back by name, whether folded or not", () => {
+    const script = parseScript(markdown);
+    script.sections[0].collapsed = false;
+    expect(serializeScript(script)).toBe(markdown);
+  });
+
+  it("writes nothing when no section is done", () => {
+    const script = parseScript(markdown);
+    for (const section of script.sections) section.done = false;
+    expect(serializeScript(script)).toBe("Hook.\n\n## Part one\n\nA.\n\n## Part two\n\nB.\n");
   });
 });
