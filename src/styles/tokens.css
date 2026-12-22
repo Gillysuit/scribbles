@@ -1,0 +1,68 @@
+/*
+ * A theme sets six colors (the --t- ones, written by src/theme/applyTheme.ts).
+ * Every other color is mixed from them here, once for light themes and once for dark.
+ */
+
+:root {
+  --t-bg: #e4e9f0;
+  --t-page: #fcfdfe;
+  --t-text: #222a35;
+  --t-accent: #4a74a8;
+  --t-first30: #4a74a8;
+  --t-first60: #7f9cc2;
+  --select-text: #ffffff;
+
+  --window: var(--t-bg);
+  --paper: var(--t-page);
+  --text: var(--t-text);
+  --accent: var(--t-accent);
+  --muted: color-mix(in srgb, var(--t-text) 62%, var(--t-bg));
+  --bar-top: color-mix(in srgb, var(--t-bg), white 40%);
+  --bar-bottom: color-mix(in srgb, var(--t-bg), var(--t-text) 5%);
+  --hairline: color-mix(in srgb, var(--t-bg), var(--t-text) 28%);
+  --card-border: color-mix(in srgb, var(--t-bg), var(--t-text) 20%);
+  --sidebar: color-mix(in srgb, var(--t-bg), var(--t-text) 4%);
+  --strip-top: color-mix(in srgb, var(--t-page), var(--t-bg) 40%);
+  --strip-bottom: color-mix(in srgb, var(--t-page), var(--t-bg) 75%);
+  --select-top: color-mix(in srgb, var(--t-accent), white 18%);
+  --select-bottom: var(--t-accent);
+  --control-top: color-mix(in srgb, var(--t-page), white 50%);
+  --control-bottom: color-mix(in srgb, var(--t-bg), white 15%);
+  --pressed-top: color-mix(in srgb, var(--t-bg), var(--t-text) 18%);
+  --pressed-bottom: color-mix(in srgb, var(--t-bg), var(--t-text) 10%);
+  --inset: var(--t-page);
+  --highlight: rgb(255 255 255 / 0.7);
+  --shadow: color-mix(in srgb, var(--t-text) 14%, transparent);
+  --mark-first30: color-mix(in srgb, var(--t-first30) 40%, transparent);
+  --mark-first60: color-mix(in srgb, var(--t-first60) 26%, transparent);
+  --over: #8a5a1c;
+  --over-border: #c9a36d;
+
+  --ui-font: -apple-system, "Lucida Grande", "Helvetica Neue", sans-serif;
+  --text-font: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-family: var(--ui-font);
+  font-size: 13px;
+}
+
+:root[data-scheme="dark"] {
+  --muted: color-mix(in srgb, var(--t-text) 56%, var(--t-bg));
+  --bar-top: color-mix(in srgb, var(--t-bg), var(--t-text) 11%);
+  --bar-bottom: color-mix(in srgb, var(--t-bg), var(--t-text) 6%);
+  --hairline: color-mix(in srgb, var(--t-bg), black 55%);
+  --card-border: color-mix(in srgb, var(--t-bg), var(--t-text) 14%);
+  --sidebar: color-mix(in srgb, var(--t-bg), var(--t-text) 3%);
+  --strip-top: color-mix(in srgb, var(--t-page), var(--t-text) 7%);
+  --strip-bottom: color-mix(in srgb, var(--t-page), var(--t-text) 4%);
+  --select-top: color-mix(in srgb, var(--t-accent), white 10%);
+  --control-top: color-mix(in srgb, var(--t-bg), var(--t-text) 18%);
+  --control-bottom: color-mix(in srgb, var(--t-bg), var(--t-text) 10%);
+  --pressed-top: color-mix(in srgb, var(--t-bg), black 30%);
+  --pressed-bottom: color-mix(in srgb, var(--t-bg), black 12%);
+  --inset: color-mix(in srgb, var(--t-page), black 22%);
+  --highlight: rgb(255 255 255 / 0.07);
+  --shadow: rgb(0 0 0 / 0.4);
+  --mark-first30: color-mix(in srgb, var(--t-first30) 38%, transparent);
+  --mark-first60: color-mix(in srgb, var(--t-first60) 24%, transparent);
+  --over: #e0b77f;
+  --over-border: #7d6540;
+}

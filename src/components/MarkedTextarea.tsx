@@ -1,12 +1,31 @@
-import type { OpeningMarks } from "../script/timing";
+import type { ReactNode } from "react";
+import type { MarkRange } from "../script/timing";
 
 type MarkedTextareaProps = {
+  id?: string;
   label: string;
   value: string;
-  marks: OpeningMarks;
+  /** The stretches to tint, in order and not overlapping. */
+  ranges: MarkRange[];
   placeholder: string;
   onChange: (value: string) => void;
 };
+
+function tintedPieces(value: string, ranges: MarkRange[]): ReactNode[] {
+  const pieces: ReactNode[] = [];
+  let cursor = 0;
+  for (const range of ranges) {
+    pieces.push(value.slice(cursor, range.start));
+    pieces.push(
+      <span key={range.start} className={`mark-${range.tier}`}>
+        {value.slice(range.start, range.end)}
+      </span>,
+    );
+    cursor = range.end;
+  }
+  pieces.push(value.slice(cursor));
+  return pieces;
+}
 
 /**
  * A textarea that grows with its text and tints the words that fall in the
@@ -15,19 +34,18 @@ type MarkedTextareaProps = {
  * The tint is drawn by a hidden copy of the text that sits behind the textarea
  * in the same grid cell. The copy also sets the height, so the textarea never scrolls.
  */
-export function MarkedTextarea({ label, value, marks, placeholder, onChange }: MarkedTextareaProps) {
-  const { first30End, first60End } = marks;
+export function MarkedTextarea(props: MarkedTextareaProps) {
+  const { id, label, value, ranges, placeholder, onChange } = props;
 
   return (
     <div className="marked">
       <div className="marked-backdrop" aria-hidden="true">
-        <span className="mark-first30">{value.slice(0, first30End)}</span>
-        <span className="mark-first60">{value.slice(first30End, first60End)}</span>
-        {value.slice(first60End)}
+        {tintedPieces(value, ranges)}
         {/* Keeps the height of a trailing empty line. */}
         {" "}
       </div>
       <textarea
+        id={id}
         aria-label={label}
         value={value}
         placeholder={placeholder}

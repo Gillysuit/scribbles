@@ -1,26 +1,63 @@
 # Video Script Editor
 
-Write a YouTube script in sections and see how long each one takes to read aloud.
+A small desktop app for writing YouTube scripts. It shows how long each part takes to read aloud, and where the video's first 30 seconds and first minute end.
 
-- **Sections.** Each section is a wide text box with a title, the time it starts in the video, its word count, and its reading time.
-- **Opening tint.** The words that fall in the video's first 30 seconds are tinted, and the words up to the one-minute mark are tinted more lightly. The tint follows the text across sections.
-- **Aim.** Each section has a target length in minutes. The intro starts at 1 minute and new sections at 3. It is a heads-up, not a limit: a chip shows how far under or over you are.
-- **Total.** The toolbar shows the whole script's words and reading time.
+Scripts are plain markdown files in a folder you choose. Pick a folder inside your Obsidian vault and Obsidian Sync carries them to your other machines.
+
+## What it does
+
+- **Sections view.** Each section is a page with a title, the time it starts in the video, its word count and its reading time. Each has an aim in minutes (1 for the intro, 3 for the rest) and a chip that says how far under or over you are. The aim is a heads-up, not a limit.
+- **Plain view.** The whole script as one markdown page. A line starting with `## ` begins a section, and text before the first one is the intro.
+- **Opening tint.** The words in the first 30 seconds are tinted one color and the words up to 1:00 another, in both views.
+- **Margins.** Centers the text in a column, like a document. Off, the pages use the full width.
+- **Sidebar.** The scripts in the folder, then the open script's sections with their times. The button at the left of the toolbar hides it.
+- **Thumbnail and title.** A panel pinned above the script holds thumbnail images and title options, with a primary of each. The flash test shows a thumbnail for one second and asks whether the video's idea came through.
+- **Themes.** Twenty themes, Auto (follows the system's light or dark setting), and your own colors.
 - **Pace.** Reading time uses 160 words a minute, measured from three finished videos. Change it in the toolbar.
 
-The script is saved in the browser's local storage as you type. There is one script at a time.
+## The file format
+
+```markdown
+---
+section-minutes: [1, 5]
+titles:
+  - "Why your first minute decides everything"
+thumbnails:
+  - "thumbnails/meeting.png"
+---
+
+The intro, before any heading.
+
+## Second section
+
+Its text.
+```
+
+- The file name is the script's title. Renaming the title in the app renames the file.
+- `section-minutes` is written only when an aim differs from the default.
+- `titles` and `thumbnails` list the primary first. Thumbnail images are copied into a `thumbnails` folder next to the scripts.
+- Any other frontmatter is left exactly as it was.
+- Edits save half a second after you stop typing, and when the window loses focus. Coming back to the window reloads the file if it changed on disk.
 
 ## Run it
+
+You need Node and Rust (`brew install rust`).
 
 ```bash
 npm install
 ```
 
 ```bash
-npm run dev
+npm run app
 ```
 
-Then open http://localhost:5183.
+To build the app bundle, which lands in `src-tauri/target/release/bundle/macos`:
+
+```bash
+npm run app:build
+```
+
+`npm run dev` runs the same editor in a browser tab at http://localhost:5183. There it keeps scripts in the browser's local storage, and thumbnails only until the page reloads.
 
 ## Check it
 
@@ -34,8 +71,8 @@ npm run typecheck
 
 ## Layout
 
-- `src/script/timing.ts`: word counting, reading time, and where the opening tint ends.
-- `src/script/scriptStorage.ts`: the script's shape, and loading and saving it.
-- `src/script/useScript.ts`: the script state and the actions that change it.
-- `src/components`: the toolbar, the section list, and the section pages.
-- `src/styles`: one stylesheet per part of the window. Colors are set in `base.css`, for light and dark.
+- `src/script`: the script model, the markdown format (`markdown.ts`, `frontmatter.ts`), word timing (`timing.ts`), and loading and saving (`useLibrary.ts`, `useScriptFile.ts`).
+- `src/script/scriptFiles.ts`: the one interface to storage. `tauriFiles.ts` is real files; `browserFiles.ts` is the browser stand-in.
+- `src/components`: the toolbar, sidebar, section pages, plain page, thumbnail panel and theme picker.
+- `src/theme`: the themes. A theme is six colors; `src/styles/tokens.css` mixes every other color from them.
+- `src-tauri/src/lib.rs`: the desktop shell. Its commands are the only code that touches the disk.

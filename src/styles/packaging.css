@@ -1,0 +1,182 @@
+/* The pinned thumbnail and title panel, and the flash test that covers the window. */
+
+.packaging {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  flex: none;
+  display: flex;
+  gap: 12px;
+  padding: 8px;
+  background: var(--sidebar);
+  border: 1px solid var(--card-border);
+  border-radius: 5px;
+  box-shadow: 0 1px 3px var(--shadow);
+}
+
+.packaging-primary {
+  flex: none;
+  width: 224px;
+}
+
+.packaging-side {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.thumbnail {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  background: var(--inset);
+}
+
+.thumbnail-missing,
+.thumbnail-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.thumbnail-empty {
+  border-style: dashed;
+  cursor: pointer;
+}
+
+.title-options {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.title-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.title-option .chip,
+.title-option > .icon-button:first-child {
+  flex: none;
+  width: 58px;
+  text-align: center;
+}
+
+.title-option input {
+  flex: 1;
+  min-width: 0;
+  background: var(--inset);
+  border-color: var(--card-border);
+  font-weight: 600;
+}
+
+.title-length {
+  min-width: 2.2em;
+  color: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.thumbnail-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.thumbnail-option {
+  position: relative;
+  width: 78px;
+}
+
+.thumbnail-pick {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.thumbnail-remove {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 16px;
+  height: 16px;
+  background: var(--paper);
+  font-size: 9px;
+}
+
+.flash-test {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--window);
+}
+
+.flash-figure {
+  margin: 0;
+  width: min(100%, 1100px);
+}
+
+.flash-figure img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.flash-figure figcaption {
+  margin-top: 12px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.flash-prompt {
+  text-align: center;
+}
+
+.flash-prompt h1 {
+  margin: 4px 0 18px;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.flash-position {
+  margin: 0;
+  color: var(--muted);
+}
+
+.flash-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+@media (max-width: 640px) {
+  .packaging {
+    flex-direction: column;
+  }
+}

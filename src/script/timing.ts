@@ -40,6 +40,17 @@ export function offsetAfterWords(text: string, n: number): number {
   return text.length;
 }
 
+/** How many words each part has, and how many come before it in the script. */
+export function partStats(texts: string[]): { words: number; wordsBefore: number }[] {
+  let wordsBefore = 0;
+  return texts.map((text) => {
+    const words = countWords(text);
+    const stats = { words, wordsBefore };
+    wordsBefore += words;
+    return stats;
+  });
+}
+
 export type OpeningMarks = {
   /** Where the first 30 seconds of the video end inside this text. */
   first30End: number;
@@ -58,4 +69,32 @@ export function openingMarks(text: string, wordsBefore: number, wpm: number): Op
     first30End: offsetAfterWords(text, wordsIn30 - wordsBefore),
     first60End: offsetAfterWords(text, wordsIn60 - wordsBefore),
   };
+}
+
+export type MarkRange = {
+  start: number;
+  end: number;
+  tier: "first30" | "first60";
+};
+
+/**
+ * The stretches of one section's text to tint: the video's first 30 seconds, then
+ * the rest of its first minute. `offset` is where the section's text starts when
+ * it is part of a longer text.
+ */
+export function openingRanges(
+  text: string,
+  wordsBefore: number,
+  wpm: number,
+  offset = 0,
+): MarkRange[] {
+  const { first30End, first60End } = openingMarks(text, wordsBefore, wpm);
+  const ranges: MarkRange[] = [];
+  if (first30End > 0) {
+    ranges.push({ start: offset, end: offset + first30End, tier: "first30" });
+  }
+  if (first60End > first30End) {
+    ranges.push({ start: offset + first30End, end: offset + first60End, tier: "first60" });
+  }
+  return ranges;
 }

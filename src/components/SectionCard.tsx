@@ -1,15 +1,17 @@
-import type { Section } from "../script/scriptStorage";
-import { formatTime, type OpeningMarks } from "../script/timing";
-import type { SectionPatch } from "../script/useScript";
+import type { Section } from "../script/scriptModel";
+import type { SectionPatch } from "../script/sectionEdits";
+import { formatTime, type MarkRange } from "../script/timing";
 import { MarkedTextarea } from "./MarkedTextarea";
 import { NumberField } from "./NumberField";
 
 type SectionCardProps = {
   section: Section;
+  /** The section's title, or a stand-in when it has none. */
+  name: string;
   words: number;
   seconds: number;
   startSeconds: number;
-  marks: OpeningMarks;
+  ranges: MarkRange[];
   isFirst: boolean;
   isLast: boolean;
   isOnly: boolean;
@@ -31,14 +33,7 @@ function targetChip(seconds: number, targetSeconds: number) {
 }
 
 export function SectionCard(props: SectionCardProps) {
-  const { section, words, seconds, startSeconds, marks, onChange, onMove, onRemove } = props;
-  const name = section.title || "Untitled section";
-
-  function handleRemove() {
-    if (words === 0 || window.confirm(`Delete "${name}" and its ${words} words?`)) {
-      onRemove();
-    }
-  }
+  const { section, name, words, seconds, startSeconds, ranges, onChange, onMove } = props;
 
   return (
     <section className="section-card" id={`section-${section.id}`} onFocus={props.onActivate}>
@@ -50,7 +45,7 @@ export function SectionCard(props: SectionCardProps) {
           className="section-title"
           aria-label="Section title"
           value={section.title}
-          placeholder="Section title"
+          placeholder={name}
           onChange={(event) => onChange({ title: event.target.value })}
         />
         <span className="section-actions">
@@ -77,7 +72,7 @@ export function SectionCard(props: SectionCardProps) {
             className="icon-button"
             aria-label={`Delete ${name}`}
             disabled={props.isOnly}
-            onClick={handleRemove}
+            onClick={props.onRemove}
           >
             ✕
           </button>
@@ -86,7 +81,7 @@ export function SectionCard(props: SectionCardProps) {
       <MarkedTextarea
         label={`${name} text`}
         value={section.text}
-        marks={marks}
+        ranges={ranges}
         placeholder="Write this section…"
         onChange={(text) => onChange({ text })}
       />

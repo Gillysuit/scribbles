@@ -2,7 +2,7 @@
   grid-column: 1 / -1;
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
   flex-wrap: wrap;
   padding: 7px 12px;
   background: linear-gradient(var(--bar-top), var(--bar-bottom));
@@ -44,4 +44,18 @@
   gap: 6px;
   color: var(--muted);
   white-space: nowrap;
+}
+
+.summary-spacer {
+  flex: 1;
+}
+
+.save-state {
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.save-error {
+  color: var(--over);
 }

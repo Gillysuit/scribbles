@@ -1,0 +1,139 @@
+/* The Theme panel, which drops from the toolbar. */
+
+.theme-dismiss {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  border: 0;
+  background: transparent;
+  cursor: default;
+}
+
+.theme-panel {
+  position: fixed;
+  top: 44px;
+  right: 12px;
+  z-index: 11;
+  width: 452px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 56px);
+  overflow-y: auto;
+  padding: 10px;
+  background: var(--sidebar);
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  box-shadow: 0 6px 20px var(--shadow);
+}
+
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(98px, 1fr));
+  gap: 8px;
+}
+
+.theme-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.theme-tile:hover {
+  border-color: var(--card-border);
+}
+
+.theme-tile[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--mark-first60);
+}
+
+.theme-preview {
+  position: relative;
+  display: block;
+  height: 46px;
+  border: 1px solid var(--card-border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.theme-preview-auto {
+  background: linear-gradient(115deg, #e4e9f0 50%, #141a23 50%);
+}
+
+.theme-preview-page {
+  position: absolute;
+  inset: 7px 22px 0 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 6px 0;
+  border-radius: 2px 2px 0 0;
+}
+
+.theme-preview-page span {
+  height: 5px;
+  border-radius: 1px;
+}
+
+.theme-preview-page span:nth-child(2) {
+  width: 70%;
+}
+
+.theme-preview-page span:nth-child(3) {
+  width: 85%;
+  height: 2px;
+  opacity: 0.55;
+}
+
+.theme-preview-accent {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.theme-name {
+  font-size: 11px;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.theme-heading {
+  margin: 12px 4px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.theme-colors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 12px;
+  padding: 0 4px 4px;
+}
+
+.theme-colors label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-colors input[type="color"] {
+  width: 30px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  background: var(--inset);
+  cursor: pointer;
+}

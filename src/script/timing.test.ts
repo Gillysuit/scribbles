@@ -4,6 +4,8 @@ import {
   formatTime,
   offsetAfterWords,
   openingMarks,
+  openingRanges,
+  partStats,
   secondsForWords,
 } from "./timing";
 
@@ -78,5 +80,28 @@ describe("openingMarks", () => {
 
   it("puts no marks in a section that starts after the first minute", () => {
     expect(openingMarks(tenWords, 20, 8)).toEqual({ first30End: 0, first60End: 0 });
+  });
+});
+
+describe("partStats", () => {
+  it("counts each part and the words before it", () => {
+    expect(partStats(["a b", "", "c d e"])).toEqual([
+      { words: 2, wordsBefore: 0 },
+      { words: 0, wordsBefore: 2 },
+      { words: 3, wordsBefore: 2 },
+    ]);
+  });
+});
+
+describe("openingRanges", () => {
+  it("returns both tints, shifted by the offset", () => {
+    expect(openingRanges("a b c d e f g h i j", 0, 8, 100)).toEqual([
+      { start: 100, end: 107, tier: "first30" },
+      { start: 107, end: 115, tier: "first60" },
+    ]);
+  });
+
+  it("returns nothing for a section after the first minute", () => {
+    expect(openingRanges("a b c", 50, 8)).toEqual([]);
   });
 });

@@ -1,62 +1,3 @@
-:root {
-  color-scheme: light dark;
-  --window: #e4e9f0;
-  --bar-top: #eff2f6;
-  --bar-bottom: #d9dfe8;
-  --hairline: #aab6c5;
-  --card-border: #b9c4d2;
-  --sidebar: #dae1ea;
-  --paper: #fcfdfe;
-  --strip-top: #f4f6f9;
-  --strip-bottom: #e9edf3;
-  --text: #222a35;
-  --muted: #627187;
-  --accent: #4a74a8;
-  --select-top: #7697c3;
-  --select-bottom: #557cae;
-  --control-top: #ffffff;
-  --control-bottom: #e6ebf1;
-  --inset: #ffffff;
-  --highlight: rgb(255 255 255 / 0.75);
-  --shadow: rgb(30 45 65 / 0.14);
-  --mark-first30: rgb(74 116 168 / 0.3);
-  --mark-first60: rgb(74 116 168 / 0.12);
-  --over: #8a5a1c;
-  --over-border: #c9a36d;
-  --ui-font: -apple-system, "Lucida Grande", "Helvetica Neue", sans-serif;
-  --text-font: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  font-family: var(--ui-font);
-  font-size: 13px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --window: #141a23;
-    --bar-top: #29323f;
-    --bar-bottom: #202834;
-    --hairline: #0a0e14;
-    --card-border: #2c3747;
-    --sidebar: #19212c;
-    --paper: #10161f;
-    --strip-top: #1c2430;
-    --strip-bottom: #18202b;
-    --text: #d2dbe7;
-    --muted: #8090a6;
-    --accent: #86a6d1;
-    --select-top: #4c6892;
-    --select-bottom: #3e587d;
-    --control-top: #364254;
-    --control-bottom: #2a3444;
-    --inset: #0e131a;
-    --highlight: rgb(255 255 255 / 0.07);
-    --shadow: rgb(0 0 0 / 0.4);
-    --mark-first30: rgb(134 166 209 / 0.4);
-    --mark-first60: rgb(134 166 209 / 0.15);
-    --over: #e0b77f;
-    --over-border: #7d6540;
-  }
-}
-
 * {
   box-sizing: border-box;
 }
@@ -121,6 +62,33 @@ button:focus-visible {
   background: linear-gradient(var(--control-bottom), var(--control-top));
 }
 
+.button[aria-pressed="true"],
+.segmented button[aria-pressed="true"] {
+  background: linear-gradient(var(--pressed-top), var(--pressed-bottom));
+  box-shadow: inset 0 1px 2px var(--shadow);
+}
+
+/* Joined buttons where one is pressed in. */
+.segmented {
+  display: inline-flex;
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  box-shadow: 0 1px 1px var(--shadow);
+  overflow: hidden;
+}
+
+.segmented button {
+  padding: 3px 11px;
+  border: 0;
+  background: linear-gradient(var(--control-top), var(--control-bottom));
+  box-shadow: inset 0 1px 0 var(--highlight);
+  cursor: pointer;
+}
+
+.segmented button + button {
+  border-left: 1px solid var(--hairline);
+}
+
 .button:disabled {
   opacity: 0.45;
   cursor: default;
@@ -161,6 +129,10 @@ button:focus-visible {
 
 .swatch-first60 {
   background: var(--mark-first60);
+}
+
+.app.sidebar-hidden {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 @media (max-width: 760px) {
