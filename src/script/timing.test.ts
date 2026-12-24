@@ -5,6 +5,7 @@ import {
   offsetAfterWords,
   DEFAULT_OPENING,
   isOpeningSeconds,
+  moveOpening,
   openingMarks,
   openingRanges,
   partStats,
@@ -120,6 +121,18 @@ describe("openingRanges", () => {
     expect(tiers(0, 30)).toEqual(["first60"]);
     expect(tiers(30, 0)).toEqual(["first30"]);
     expect(tiers(45, 15)).toEqual(["first30"]);
+  });
+});
+
+describe("moveOpening", () => {
+  it("takes any second", () => {
+    expect(moveOpening(DEFAULT_OPENING, "first", 36)).toEqual({ first: 36, second: 60 });
+    expect(moveOpening(DEFAULT_OPENING, "second", 97)).toEqual({ first: 30, second: 97 });
+  });
+
+  it("keeps the second mark at or after the first", () => {
+    expect(moveOpening(DEFAULT_OPENING, "first", 75)).toEqual({ first: 75, second: 75 });
+    expect(moveOpening(DEFAULT_OPENING, "second", 10)).toEqual({ first: 30, second: 30 });
   });
 });
 

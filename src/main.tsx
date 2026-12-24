@@ -5,6 +5,7 @@ import "./styles/tokens.css";
 import "./styles/base.css";
 import "./styles/summary.css";
 import "./styles/binder.css";
+import "./styles/opening.css";
 import "./styles/sections.css";
 import "./styles/marked.css";
 import "./styles/scratchpad.css";

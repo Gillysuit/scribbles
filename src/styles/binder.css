@@ -25,15 +25,13 @@
   text-shadow: 0 1px 0 var(--highlight);
 }
 
-.binder-list,
-.binder-legend {
+.binder-list {
   list-style: none;
   margin: 0 0 12px;
   padding: 0;
 }
 
-.binder-row,
-.binder-legend li {
+.binder-row {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -143,29 +141,6 @@
   color: var(--muted);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-}
-
-.binder-legend li {
-  gap: 4px;
-  padding-block: 2px;
-  color: var(--muted);
-}
-
-.binder-legend .swatch {
-  flex: none;
-}
-
-.binder-legend-label {
-  flex: none;
-  width: 2.7em;
-  margin-left: 2px;
-}
-
-.binder-legend .number-field {
-  flex: none;
-  width: 3.5em;
-  padding: 1px 3px;
-  color: var(--text);
 }
 
 .binder-folder {

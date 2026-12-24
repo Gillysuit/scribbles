@@ -4,7 +4,7 @@
 
 - **Sections view.** Each section is a page with a title, the time it starts in the video, its word count and its reading time. Each has an aim in minutes (1 for the intro, 3 for the rest) and a chip that says how far under or over you are. The aim is a heads-up, not a limit.
 - **Plain view.** The whole script as one markdown page. A line starting with `## ` begins a section, and text before the first one is the intro.
-- **Opening tint.** The words in the first 30 seconds are tinted one color and the words up to 1:00 another, in both views. Change where each color ends under Opening in the sidebar; 0 turns a color off.
+- **Opening tint.** The words in the first 30 seconds are tinted one color and the words up to 1:00 another, in both views. To change where each color ends, click the times under Opening in the sidebar and drag the sliders. The arrow keys move a slider one second at a time.
 - **Margins.** Centers the text in a column, like a document. Off, the pages use the full width.
 - **Reordering.** The arrows on a section move it up or down. The intro stays first: it cannot be moved or deleted, and nothing moves above it.
 - **Scratchpad.** Each section has a notes box on its right for points you want to cover. A dash and a space starts a bullet, and Enter continues a bulleted or numbered list; Enter on an empty item ends it. Notes are saved with the script but never timed or copied, and they do not show in plain view.

@@ -59,6 +59,16 @@ export type OpeningSeconds = { first: number; second: number };
 
 export const DEFAULT_OPENING: OpeningSeconds = { first: 30, second: 60 };
 
+/** The furthest an opening color can reach, in seconds. */
+export const LONGEST_OPENING = 180;
+
+/** Moves one mark. The first pushes the second along ahead of it; the second stops at the first. */
+export function moveOpening(opening: OpeningSeconds, key: keyof OpeningSeconds, seconds: number): OpeningSeconds {
+  return key === "first"
+    ? { first: seconds, second: Math.max(seconds, opening.second) }
+    : { ...opening, second: Math.max(seconds, opening.first) };
+}
+
 export function isOpeningSeconds(value: unknown): value is OpeningSeconds {
   if (typeof value !== "object" || value === null || !("first" in value) || !("second" in value)) return false;
   return [value.first, value.second].every((seconds) => typeof seconds === "number" && seconds >= 0);
