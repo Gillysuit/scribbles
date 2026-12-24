@@ -76,6 +76,8 @@ I have no plans to add an MCP server. This is a writing tool, and I do my own wr
 
 Remember that it's all just markdown, though. If you give your agent access to your scripts folder, it can read everything in there, and technically it can write anything you want too. My advice is to do the writing yourself and use the models for feedback. Ask a few different ones, since they won't all catch the same things.
 
+Writing should be messy, and it should reflect the artist. Try not to over-edit yourself. Hopefully you're writing your video essays for fun, as a creative endeavor.
+
 ## Contributing
 
 Submit a PR or fork it and make it yours. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to run it and where things are.
