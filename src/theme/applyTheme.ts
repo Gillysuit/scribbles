@@ -1,3 +1,5 @@
+import { FIX_COLORS } from "../script/marks";
+import { fixColors } from "./fixColors";
 import type { ThemeColors } from "./themes";
 
 /** Relative luminance of a "#rrggbb" color, from 0 (black) to 1 (white). */
@@ -33,5 +35,8 @@ export function applyTheme(colors: ThemeColors): void {
   root.style.setProperty("--t-accent", colors.accent);
   root.style.setProperty("--t-first30", colors.first30);
   root.style.setProperty("--t-first60", colors.first60);
+  fixColors([colors.first30, colors.first60], FIX_COLORS).forEach((color, index) => {
+    root.style.setProperty(`--t-fix${index}`, color);
+  });
   root.style.setProperty("--select-text", readableOn(colors.accent));
 }
