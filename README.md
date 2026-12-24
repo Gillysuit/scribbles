@@ -12,7 +12,13 @@ I made it for my own video essays.
 
 Choose the folder where you keep your scripts and start writing. Every script is a plain `.md` file, so Scribbles works alongside whatever markdown app you already use. Point it at a folder in your Obsidian vault and both apps edit the same files. Bear keeps notes in its own library, so there you would import the finished script.
 
-Your notes and highlights go at the bottom of the file, under the script. The essay itself stays clean enough to copy and paste.
+### Notes and comments live in the same file
+
+Scribbles saves your scratchpad notes, highlights and comments in the same markdown file as the script, at the very bottom. The essay on top has no markup added to it, so you can copy and paste it without picking up your notes. **Copy script** in the app gives you only the essay.
+
+![A script file with the essay on top, then a Scratchpad block with the notes, then a Fixes block with the highlights and comments](docs/images/file.png)
+
+You'll see those blocks at the bottom if you open the script in another markdown app. Here is [that example file](docs/example.md?plain=1).
 
 ## Why I built it
 
