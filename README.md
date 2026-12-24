@@ -1,8 +1,12 @@
+<img src="src-tauri/icons/icon.png" alt="Scribbles app icon: a page with a play button and two highlighted lines" width="128">
+
 # Scribbles
 
 A small Mac app for writing YouTube scripts in markdown. It shows you where the first 30 seconds and the first minute of your video land while you write.
 
 I made it for my own video essays.
+
+![A script in sections, with the first 30 seconds and first minute in different colors and a scratchpad beside each section](docs/images/sections.png)
 
 ## It's just markdown
 
@@ -27,6 +31,14 @@ This is how my brain works when I write in markdown, and I find it useful to org
 - **A Done tick** that folds a section away, like "Viewed" on a code review
 - **Thumbnail and title options** pinned above the script
 - **Themes**, inspired by old macOS
+
+Highlights and their comments, with the scratchpad on the right:
+
+![A comment box open under a highlighted sentence](docs/images/comment.png)
+
+Plain view shows the whole script as one markdown page, here in a light theme:
+
+![The same script as one markdown page](docs/images/plain.png)
 
 Reading time assumes 160 words a minute, which is my own pace. You can change it in the toolbar.
 
