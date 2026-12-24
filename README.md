@@ -2,7 +2,7 @@
 
 # Scribbles
 
-A small Mac app for writing YouTube scripts in markdown. It shows you where the first 30 seconds and the first minute of your video land while you write.
+A small desktop app for writing YouTube scripts in markdown. It shows you where the first 30 seconds and the first minute of your video land while you write.
 
 I made it for my own video essays.
 
@@ -27,7 +27,7 @@ This is how my brain works when I write in markdown, and I find it useful to org
 - **Sections**, each with its own reading time and a length to aim for
 - **Opening colors** for the first 30 seconds and the first minute, or wherever you want them to end
 - **A scratchpad** beside each section for things you want to talk about
-- **Highlights** (Cmd+Shift+C) to mark a sentence to fix later, with a comment if you want one
+- **Highlights** (Cmd+Shift+C, or Ctrl+Shift+C off a Mac) to mark a sentence to fix later, with a comment if you want one
 - **A Done tick** that folds a section away, like "Viewed" on a code review
 - **Thumbnail and title options** pinned above the script
 - **Themes**, inspired by old macOS
@@ -46,16 +46,27 @@ The [guide](docs/guide.md) covers every feature and the file format.
 
 ## Install
 
-There is no download yet, so you build it yourself. You need a Mac, Node and Rust (`brew install node rust`).
+Scribbles is built with [Tauri](https://tauri.app), so it can run on macOS, Windows and Linux. I only test it on a Mac. If something is off on Windows or Linux, open an issue or send a PR.
+
+There is no download yet, so you build it yourself. You need Node, Rust and [Tauri's prerequisites](https://v2.tauri.app/start/prerequisites/) for your system.
 
 ```bash
 git clone https://github.com/Gillysuit/scribbles.git
 cd scribbles
 npm install
+```
+
+On a Mac, this builds the app and puts it in your `~/Applications` folder:
+
+```bash
 npm run app:install
 ```
 
-That puts Scribbles in your `~/Applications` folder.
+On Windows or Linux, this builds an installer in `src-tauri/target/release/bundle`:
+
+```bash
+npm run app:build
+```
 
 ## What's next
 

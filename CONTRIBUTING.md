@@ -4,7 +4,7 @@ Pull requests and forks are both welcome. If you want to change something big, o
 
 ## Run it
 
-You need Node and Rust (`brew install rust`).
+You need Node, Rust and [Tauri's prerequisites](https://v2.tauri.app/start/prerequisites/) for your system.
 
 ```bash
 npm install
@@ -14,11 +14,13 @@ npm install
 npm run app
 ```
 
-To build the app and put it in `~/Applications`, where Spotlight and Raycast find it:
+To build the app on a Mac and put it in `~/Applications`, where Spotlight and Raycast find it:
 
 ```bash
 npm run app:install
 ```
+
+On Windows or Linux, `npm run app:build` makes an installer in `src-tauri/target/release/bundle`. Scribbles is only tested on macOS so far, so fixes for the others are especially welcome.
 
 `npm run dev` runs the same editor in a browser tab at http://localhost:5183. There it keeps scripts in the browser's local storage, and thumbnails only until the page reloads.
 
