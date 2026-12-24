@@ -55,3 +55,34 @@
 .section-row > .section-card {
   align-self: start;
 }
+
+/* Bigger windows give the extra room to the scratchpad. The page keeps its 920px. */
+@container (min-width: 1360px) {
+  .sections.mode-sections > * {
+    --column: 1300px;
+  }
+
+  .section-row:not(.is-collapsed) {
+    grid-template-columns: minmax(0, 1fr) 368px;
+    gap: 12px;
+  }
+
+  .scratchpad-head {
+    padding: 10px 18px 0;
+  }
+
+  .scratchpad .marked-backdrop,
+  .scratchpad .marked textarea {
+    padding: 7px 18px 16px;
+  }
+}
+
+@container (min-width: 1700px) {
+  .sections.mode-sections > * {
+    --column: 1392px;
+  }
+
+  .section-row:not(.is-collapsed) {
+    grid-template-columns: minmax(0, 1fr) 460px;
+  }
+}
