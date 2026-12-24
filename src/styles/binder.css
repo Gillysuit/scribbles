@@ -146,7 +146,26 @@
 }
 
 .binder-legend li {
+  gap: 4px;
+  padding-block: 2px;
   color: var(--muted);
+}
+
+.binder-legend .swatch {
+  flex: none;
+}
+
+.binder-legend-label {
+  flex: none;
+  width: 2.7em;
+  margin-left: 2px;
+}
+
+.binder-legend .number-field {
+  flex: none;
+  width: 3.5em;
+  padding: 1px 3px;
+  color: var(--text);
 }
 
 .binder-folder {

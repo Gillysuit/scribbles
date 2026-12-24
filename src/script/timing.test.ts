@@ -3,6 +3,8 @@ import {
   countWords,
   formatTime,
   offsetAfterWords,
+  DEFAULT_OPENING,
+  isOpeningSeconds,
   openingMarks,
   openingRanges,
   partStats,
@@ -71,15 +73,15 @@ describe("openingMarks", () => {
   const tenWords = "a b c d e f g h i j";
 
   it("places both marks inside the first section", () => {
-    expect(openingMarks(tenWords, 0, 8)).toEqual({ first30End: 7, first60End: 15 });
+    expect(openingMarks(tenWords, 0, 8, DEFAULT_OPENING)).toEqual({ first30End: 7, first60End: 15 });
   });
 
   it("carries the marks into a later section", () => {
-    expect(openingMarks(tenWords, 6, 8)).toEqual({ first30End: 0, first60End: 3 });
+    expect(openingMarks(tenWords, 6, 8, DEFAULT_OPENING)).toEqual({ first30End: 0, first60End: 3 });
   });
 
   it("puts no marks in a section that starts after the first minute", () => {
-    expect(openingMarks(tenWords, 20, 8)).toEqual({ first30End: 0, first60End: 0 });
+    expect(openingMarks(tenWords, 20, 8, DEFAULT_OPENING)).toEqual({ first30End: 0, first60End: 0 });
   });
 });
 
@@ -95,13 +97,37 @@ describe("partStats", () => {
 
 describe("openingRanges", () => {
   it("returns both tints, shifted by the offset", () => {
-    expect(openingRanges("a b c d e f g h i j", 0, 8, 100)).toEqual([
+    expect(openingRanges("a b c d e f g h i j", 0, 8, DEFAULT_OPENING, 100)).toEqual([
       { start: 100, end: 107, tier: "first30" },
       { start: 107, end: 115, tier: "first60" },
     ]);
   });
 
   it("returns nothing for a section after the first minute", () => {
-    expect(openingRanges("a b c", 50, 8)).toEqual([]);
+    expect(openingRanges("a b c", 50, 8, DEFAULT_OPENING)).toEqual([]);
+  });
+
+  it("follows custom lengths", () => {
+    expect(openingRanges("a b c d e f", 0, 8, { first: 15, second: 45 })).toEqual([
+      { start: 0, end: 3, tier: "first30" },
+      { start: 3, end: 11, tier: "first60" },
+    ]);
+  });
+
+  it("leaves out a color set to 0, or one that ends before the other", () => {
+    const tiers = (first: number, second: number) =>
+      openingRanges("a b c d e f", 0, 8, { first, second }).map((range) => range.tier);
+    expect(tiers(0, 30)).toEqual(["first60"]);
+    expect(tiers(30, 0)).toEqual(["first30"]);
+    expect(tiers(45, 15)).toEqual(["first30"]);
+  });
+});
+
+describe("isOpeningSeconds", () => {
+  it("accepts saved lengths and refuses anything else", () => {
+    expect(isOpeningSeconds(DEFAULT_OPENING)).toBe(true);
+    expect(isOpeningSeconds({ first: 30 })).toBe(false);
+    expect(isOpeningSeconds({ first: "30", second: 60 })).toBe(false);
+    expect(isOpeningSeconds(null)).toBe(false);
   });
 });

@@ -34,7 +34,7 @@ function coloredPieces(value: string, marks: Mark[]): ReactNode[] {
 
 /**
  * A textarea that grows with its text and colors stretches of it: the video's
- * first 30 seconds and first minute, and highlights to fix.
+ * opening, and highlights to fix.
  *
  * The color is drawn by a hidden copy of the text that sits behind the textarea
  * in the same grid cell. The copy also sets the height, so the textarea never scrolls.

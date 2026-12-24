@@ -1,5 +1,6 @@
 import type { ScriptFile } from "../script/scriptFiles";
-import { formatTime } from "../script/timing";
+import { formatTime, type OpeningSeconds } from "../script/timing";
+import { OpeningLegend } from "./OpeningLegend";
 import { ScriptList } from "./ScriptList";
 
 export type BinderRow = {
@@ -18,6 +19,8 @@ type BinderProps = {
   rows: BinderRow[];
   activeIndex: number | null;
   wpm: number;
+  opening: OpeningSeconds;
+  onOpeningChange: (opening: OpeningSeconds) => void;
   onOpen: (path: string) => void;
   onNew: () => void;
   onTogglePin: (path: string) => void;
@@ -66,18 +69,7 @@ export function Binder(props: BinderProps) {
           <div className="binder-heading">
             <h2>Opening</h2>
           </div>
-          <ul className="binder-legend">
-            <li>
-              <span className="swatch swatch-first30" />
-              First 0:30
-              <span className="binder-time">{Math.round(wpm / 2)} words</span>
-            </li>
-            <li>
-              <span className="swatch swatch-first60" />
-              Up to 1:00
-              <span className="binder-time">{Math.round(wpm)} words</span>
-            </li>
-          </ul>
+          <OpeningLegend opening={props.opening} wpm={wpm} onChange={props.onOpeningChange} />
         </>
       )}
       {folderName !== null && (

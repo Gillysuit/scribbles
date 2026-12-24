@@ -1,7 +1,7 @@
 import { scriptFiles } from "../script/scriptFiles";
 import { sectionName, type Section } from "../script/scriptModel";
 import { addSection, moveSection, removeSection, updateSection } from "../script/sectionEdits";
-import { openingRanges, secondsForWords } from "../script/timing";
+import { openingRanges, secondsForWords, type OpeningSeconds } from "../script/timing";
 import { Scratchpad } from "./Scratchpad";
 import { SectionCard } from "./SectionCard";
 
@@ -9,12 +9,13 @@ type SectionsViewProps = {
   sections: Section[];
   stats: { words: number; wordsBefore: number }[];
   wpm: number;
+  opening: OpeningSeconds;
   onEdit: (change: (sections: Section[]) => Section[]) => void;
   onActivate: (index: number) => void;
 };
 
 /** The script as a stack of section pages. */
-export function SectionsView({ sections, stats, wpm, onEdit, onActivate }: SectionsViewProps) {
+export function SectionsView({ sections, stats, wpm, opening, onEdit, onActivate }: SectionsViewProps) {
   async function handleRemove(section: Section, index: number) {
     const name = sectionName(section.title, index);
     const words = stats[index].words;
@@ -38,7 +39,7 @@ export function SectionsView({ sections, stats, wpm, onEdit, onActivate }: Secti
             words={stats[index].words}
             seconds={secondsForWords(stats[index].words, wpm)}
             startSeconds={secondsForWords(stats[index].wordsBefore, wpm)}
-            ranges={openingRanges(section.text, stats[index].wordsBefore, wpm)}
+            ranges={openingRanges(section.text, stats[index].wordsBefore, wpm, opening)}
             isIntro={index === 0}
             canMoveUp={index > 1}
             canMoveDown={index < sections.length - 1}

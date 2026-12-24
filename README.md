@@ -25,7 +25,7 @@ This is how my brain works when I write in markdown, and I find it useful to org
 ## What's in it
 
 - **Sections**, each with its own reading time and a length to aim for
-- **Opening colors** for the first 30 seconds and the first minute
+- **Opening colors** for the first 30 seconds and the first minute, or wherever you want them to end
 - **A scratchpad** beside each section for things you want to talk about
 - **Highlights** (Cmd+Shift+C) to mark a sentence to fix later, with a comment if you want one
 - **A Done tick** that folds a section away, like "Viewed" on a code review

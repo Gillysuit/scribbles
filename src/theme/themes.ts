@@ -7,9 +7,9 @@ export type ThemeColors = {
   text: string;
   /** Focus rings and the selected script. */
   accent: string;
-  /** The tint on the video's first 30 seconds. */
+  /** The first opening color, up to 30 seconds unless changed. */
   first30: string;
-  /** The tint on the rest of the first minute. */
+  /** The second opening color, up to 1 minute unless changed. */
   first60: string;
 };
 
@@ -53,6 +53,6 @@ export const COLOR_LABELS: { key: keyof ThemeColors; label: string }[] = [
   { key: "page", label: "Page" },
   { key: "text", label: "Text" },
   { key: "accent", label: "Accent" },
-  { key: "first30", label: "First 30 seconds" },
-  { key: "first60", label: "Up to 1 minute" },
+  { key: "first30", label: "First opening color" },
+  { key: "first60", label: "Second opening color" },
 ];

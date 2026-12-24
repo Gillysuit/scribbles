@@ -12,7 +12,14 @@ import { scriptFiles } from "./script/scriptFiles";
 import { sectionName } from "./script/scriptModel";
 import { focusSection } from "./script/focusSection";
 import { nameFromPath, scriptParts } from "./script/scriptParts";
-import { DEFAULT_WPM, openingRanges, partStats, secondsForWords } from "./script/timing";
+import {
+  DEFAULT_OPENING,
+  DEFAULT_WPM,
+  isOpeningSeconds,
+  openingRanges,
+  partStats,
+  secondsForWords,
+} from "./script/timing";
 import { useCompletion } from "./script/useCompletion";
 import { useLibrary } from "./script/useLibrary";
 import { usePins } from "./script/usePins";
@@ -27,6 +34,7 @@ export function App() {
   const pins = usePins();
   const completion = useCompletion(library, file.flush);
   const [wpm, setWpm] = useStoredState("video-script-editor.wpm", DEFAULT_WPM, isNumber);
+  const [opening, setOpening] = useStoredState("video-script-editor.opening", DEFAULT_OPENING, isOpeningSeconds);
   const [sidebarOpen, setSidebarOpen] = useStoredState("video-script-editor.sidebar", true, isBoolean);
   const [margins, setMargins] = useStoredState("video-script-editor.margins", true, isBoolean);
   const [packagingOpen, setPackagingOpen] = useStoredState("video-script-editor.packaging", true, isBoolean);
@@ -92,7 +100,7 @@ export function App() {
         <PlainPage
           body={doc.plainBody}
           ranges={parts.flatMap((part, index) =>
-            openingRanges(part.text, stats[index].wordsBefore, wpm, part.start),
+            openingRanges(part.text, stats[index].wordsBefore, wpm, opening, part.start),
           )}
           totalWords={totalWords}
           totalSeconds={secondsForWords(totalWords, wpm)}
@@ -105,6 +113,7 @@ export function App() {
         sections={doc.sections}
         stats={stats}
         wpm={wpm}
+        opening={opening}
         onEdit={file.editSections}
         onActivate={setActiveIndex}
       />
@@ -168,6 +177,8 @@ export function App() {
           }))}
           activeIndex={activeIndex}
           wpm={wpm}
+          opening={opening}
+          onOpeningChange={setOpening}
           onOpen={(path) => void leaveScript(() => library.open(path))}
           onNew={() => void leaveScript(library.createScript)}
           onChooseFolder={() => void leaveScript(library.chooseFolder)}

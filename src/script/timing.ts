@@ -51,23 +51,40 @@ export function partStats(texts: string[]): { words: number; wordsBefore: number
   });
 }
 
+/**
+ * Where the two opening colors end, in seconds from the start of the video.
+ * The code calls them first30 and first60 after their defaults.
+ */
+export type OpeningSeconds = { first: number; second: number };
+
+export const DEFAULT_OPENING: OpeningSeconds = { first: 30, second: 60 };
+
+export function isOpeningSeconds(value: unknown): value is OpeningSeconds {
+  if (typeof value !== "object" || value === null || !("first" in value) || !("second" in value)) return false;
+  return [value.first, value.second].every((seconds) => typeof seconds === "number" && seconds >= 0);
+}
+
 export type OpeningMarks = {
-  /** Where the first 30 seconds of the video end inside this text. */
+  /** Where the first color ends inside this text. */
   first30End: number;
-  /** Where the first minute of the video ends inside this text. */
+  /** Where the second color ends inside this text. */
   first60End: number;
 };
 
 /**
- * Finds where the video's first 30 seconds and first minute end inside one section,
+ * Finds where the opening colors end inside one section,
  * given how many words come before that section.
  */
-export function openingMarks(text: string, wordsBefore: number, wpm: number): OpeningMarks {
-  const wordsIn30 = Math.round(wpm / 2);
-  const wordsIn60 = Math.round(wpm);
+export function openingMarks(
+  text: string,
+  wordsBefore: number,
+  wpm: number,
+  opening: OpeningSeconds,
+): OpeningMarks {
+  const wordsBy = (seconds: number) => Math.round((wpm * seconds) / 60);
   return {
-    first30End: offsetAfterWords(text, wordsIn30 - wordsBefore),
-    first60End: offsetAfterWords(text, wordsIn60 - wordsBefore),
+    first30End: offsetAfterWords(text, wordsBy(opening.first) - wordsBefore),
+    first60End: offsetAfterWords(text, wordsBy(opening.second) - wordsBefore),
   };
 }
 
@@ -78,17 +95,18 @@ export type MarkRange = {
 };
 
 /**
- * The stretches of one section's text to tint: the video's first 30 seconds, then
- * the rest of its first minute. `offset` is where the section's text starts when
+ * The stretches of one section's text to tint, one color and then the other.
+ * A color set to end at 0, or before the other one does, is left out. `offset` is where the section's text starts when
  * it is part of a longer text.
  */
 export function openingRanges(
   text: string,
   wordsBefore: number,
   wpm: number,
+  opening: OpeningSeconds,
   offset = 0,
 ): MarkRange[] {
-  const { first30End, first60End } = openingMarks(text, wordsBefore, wpm);
+  const { first30End, first60End } = openingMarks(text, wordsBefore, wpm, opening);
   const ranges: MarkRange[] = [];
   if (first30End > 0) {
     ranges.push({ start: offset, end: offset + first30End, tier: "first30" });
