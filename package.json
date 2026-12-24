@@ -1,5 +1,5 @@
 {
-  "name": "video-script-editor",
+  "name": "scribbles",
   "version": "0.1.0",
   "private": true,
   "description": "A desktop editor for YouTube scripts that times each section as you write.",
