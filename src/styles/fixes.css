@@ -1,0 +1,66 @@
+/* Highlights to come back to. Their colors are picked in src/theme/fixColors.ts to differ from the opening tints. */
+
+.fix-color-0 {
+  --fix: var(--t-fix0);
+}
+
+.fix-color-1 {
+  --fix: var(--t-fix1);
+}
+
+.fix-color-2 {
+  --fix: var(--t-fix2);
+}
+
+.mark-fix {
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--fix) 38%, transparent);
+  box-shadow: inset 0 -2px var(--fix);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.marked {
+  position: relative;
+}
+
+.fix-popover {
+  position: absolute;
+  z-index: 5;
+  padding: 6px;
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  background: var(--window);
+  box-shadow: 0 4px 14px var(--shadow);
+  font-family: var(--ui-font);
+  font-size: 13px;
+  line-height: 1.4;
+  scroll-margin: 90px 0 24px;
+}
+
+.marked .fix-popover textarea {
+  height: auto;
+  padding: 5px 7px;
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  background: var(--inset);
+}
+
+.marked .fix-popover textarea:focus {
+  border-color: var(--accent);
+}
+
+.fix-popover-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.section-tools {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+}

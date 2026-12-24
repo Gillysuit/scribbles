@@ -3,6 +3,8 @@ import { layerMarks } from "../script/marks";
 import type { Section } from "../script/scriptModel";
 import type { SectionPatch } from "../script/sectionEdits";
 import { formatTime, type MarkRange } from "../script/timing";
+import { useFixes } from "../script/useFixes";
+import { FixPopover } from "./FixPopover";
 import { MarkedTextarea } from "./MarkedTextarea";
 import { NumberField } from "./NumberField";
 
@@ -38,6 +40,8 @@ function targetChip(seconds: number, targetSeconds: number) {
 export function SectionCard(props: SectionCardProps) {
   const { section, name, words, seconds, startSeconds, ranges, onChange, onMove } = props;
   const { done, collapsed } = section;
+  const fixes = useFixes(section, onChange);
+  const { openFix } = fixes;
   const stats = (
     <span className="section-stats">
       <strong>{formatTime(seconds)}</strong>
@@ -118,12 +122,42 @@ export function SectionCard(props: SectionCardProps) {
           <MarkedTextarea
             label={`${name} text`}
             value={section.text}
-            marks={layerMarks(ranges)}
+            marks={layerMarks(ranges, section.fixes)}
             placeholder="Write this section…"
-            onChange={(text) => onChange({ text })}
-          />
+            textareaRef={fixes.textarea}
+            onChange={fixes.changeText}
+            onKeyDown={fixes.handleKeyDown}
+            onClick={fixes.handleClick}
+          >
+            {openFix !== undefined && (
+              <FixPopover
+                fix={openFix}
+                focus={fixes.focusComment}
+                onComment={(comment) => fixes.setComment(openFix.id, comment)}
+                onClose={() => fixes.close(openFix)}
+                onDismiss={fixes.dismiss}
+                onFixed={() => fixes.remove(openFix)}
+              />
+            )}
+          </MarkedTextarea>
           <footer className="section-foot">
-            {stats}
+            <span className="section-tools">
+              {stats}
+              <button
+                type="button"
+                className="link-button"
+                title="Highlight the selected text, or the sentence at the cursor (⌘⇧C)"
+                onMouseDown={(event) => event.preventDefault()}
+                onClick={fixes.highlight}
+              >
+                Highlight
+              </button>
+              {section.fixes.length > 0 && (
+                <button type="button" className="link-button" title="Go to the next one" onClick={fixes.openNext}>
+                  {section.fixes.length} to fix ›
+                </button>
+              )}
+            </span>
             <span className="section-target">
               {words > 0 && targetChip(seconds, section.targetMinutes * 60)}
               <label>
