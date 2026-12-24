@@ -34,7 +34,7 @@ export function splitScratchpad(text: string): { body: string; scratchpad: Secti
     // Notes typed above the first heading belong to the intro.
     if (entries.length === 0 && line.trim() !== "") entries.push({ name: "Intro", lines: [] });
     // A note line that looks like a heading is saved with a backslash in front.
-    entries.at(-1)?.lines.push(line.replace(/^\\(\\*## )/, "$1"));
+    entries.at(-1)?.lines.push(line.replace(/^\\(?=\\*(?:## |# Fixes))/, ""));
   }
 
   const script = text.slice(0, divider.index).trimEnd();
@@ -48,7 +48,7 @@ export function splitScratchpad(text: string): { body: string; scratchpad: Secti
 export function joinScratchpad(body: string, scratchpad: SectionNotes[]): string {
   if (scratchpad.length === 0) return body;
   const blocks = scratchpad.map(({ name, notes }) =>
-    [`## ${name}`, notes.trim().replace(/^(?=\\*## )/gm, "\\")].filter((part) => part !== "").join("\n\n"),
+    [`## ${name}`, notes.trim().replace(/^(?=\\*(?:## |# Fixes))/gm, "\\")].filter((part) => part !== "").join("\n\n"),
   );
   return `${body.trimEnd()}\n\n---\n\n# Scratchpad\n\n${blocks.join("\n\n")}\n`;
 }

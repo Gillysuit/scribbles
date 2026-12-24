@@ -1,3 +1,4 @@
+import { attachFixes, fixesFromSections, joinFixes, splitFixes } from "./fixesFormat";
 import { joinFrontmatter, splitFrontmatter } from "./frontmatter";
 import {
   defaultTargetMinutes,
@@ -17,7 +18,7 @@ import {
 /**
  * A script file is plain markdown. Each "## " line starts a section, and text
  * before the first one is the intro. See frontmatter.ts for the lines on top
- * and scratchpad.ts for the notes at the bottom.
+ * and scratchpad.ts and fixesFormat.ts for the notes and highlights at the bottom.
  */
 
 const HEADING = /^## +(.*)$/;
@@ -92,11 +93,18 @@ export function bodyFromSections(sections: Section[]): string {
   return blocks.length === 0 ? "" : `${blocks.join("\n\n")}\n`;
 }
 
+/** The essay alone: the file without its frontmatter, notes or highlights. */
+export function essayFromMarkdown(markdown: string): string {
+  return splitScratchpad(splitFixes(splitFrontmatter(markdown).body).text).body;
+}
+
 export function parseScript(markdown: string): Script {
   const { body: content, frontmatter } = splitFrontmatter(markdown);
-  const { body, scratchpad } = splitScratchpad(content);
+  const { text, fixes } = splitFixes(content);
+  const { body, scratchpad } = splitScratchpad(text);
+  const sections = sectionsFromBody(body, frontmatter.targets, frontmatter.doneSections, scratchpad);
   return {
-    sections: sectionsFromBody(body, frontmatter.targets, frontmatter.doneSections, scratchpad),
+    sections: attachFixes(sections, fixes),
     titles: frontmatter.titles,
     thumbnails: frontmatter.thumbnails,
     extraFrontmatter: frontmatter.extra,
@@ -117,5 +125,6 @@ export function serializeScript(script: Script, plainBody?: string): string {
     extra: script.extraFrontmatter,
   };
   const body = plainBody ?? bodyFromSections(script.sections);
-  return joinFrontmatter(frontmatter, joinScratchpad(body, notesFromSections(written)));
+  const withNotes = joinScratchpad(body, notesFromSections(written));
+  return joinFrontmatter(frontmatter, joinFixes(withNotes, fixesFromSections(written)));
 }

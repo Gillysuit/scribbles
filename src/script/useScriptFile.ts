@@ -2,12 +2,13 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   bodyFromSections,
   doneSectionNames,
+  essayFromMarkdown,
   parseScript,
   sectionsFromBody,
   serializeScript,
 } from "./markdown";
-import { splitFrontmatter } from "./frontmatter";
-import { notesFromSections, splitScratchpad } from "./scratchpad";
+import { attachFixes, fixesFromSections } from "./fixesFormat";
+import { notesFromSections } from "./scratchpad";
 import { errorMessage, scriptFiles } from "./scriptFiles";
 import type { Script, Section } from "./scriptModel";
 import { useStoredState } from "./useStoredState";
@@ -28,8 +29,7 @@ function isViewMode(value: unknown): value is ViewMode {
 }
 
 function docFromMarkdown(path: string, markdown: string): ScriptDoc {
-  const { body } = splitScratchpad(splitFrontmatter(markdown).body);
-  return { ...parseScript(markdown), path, plainBody: body };
+  return { ...parseScript(markdown), path, plainBody: essayFromMarkdown(markdown) };
 }
 
 function markdownFromDoc(doc: ScriptDoc, mode: ViewMode): string {
@@ -145,7 +145,8 @@ export function useScriptFile(path: string | null) {
         const targets = current.sections.map((section) => section.targetMinutes);
         const done = doneSectionNames(current.sections);
         const notes = notesFromSections(current.sections);
-        return { ...current, sections: sectionsFromBody(current.plainBody, targets, done, notes) };
+        const sections = sectionsFromBody(current.plainBody, targets, done, notes);
+        return { ...current, sections: attachFixes(sections, fixesFromSections(current.sections)) };
       });
       setStoredMode(next);
     },

@@ -1,3 +1,5 @@
+import type { Fix } from "./fixes";
+
 export type Section = {
   id: string;
   /** Empty for text that comes before the first heading. */
@@ -5,6 +7,8 @@ export type Section = {
   text: string;
   /** The scratchpad beside the section. Saved under the script, never timed. */
   notes: string;
+  /** Highlighted stretches of the text to come back to, in order. */
+  fixes: Fix[];
   /** A heads-up length for the section, not a limit. */
   targetMinutes: number;
   /** Ticked off as finished. Saved in the file. */
@@ -32,7 +36,7 @@ export function defaultTargetMinutes(index: number): number {
 }
 
 export function newSection(title: string, targetMinutes: number): Section {
-  return { id: crypto.randomUUID(), title, text: "", notes: "", targetMinutes, done: false, collapsed: false };
+  return { id: crypto.randomUUID(), title, text: "", notes: "", fixes: [], targetMinutes, done: false, collapsed: false };
 }
 
 export function defaultScript(): Script {
