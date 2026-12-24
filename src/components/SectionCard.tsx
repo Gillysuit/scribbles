@@ -1,4 +1,5 @@
 import { sectionElementId } from "../script/focusSection";
+import { layerMarks } from "../script/marks";
 import type { Section } from "../script/scriptModel";
 import type { SectionPatch } from "../script/sectionEdits";
 import { formatTime, type MarkRange } from "../script/timing";
@@ -117,7 +118,7 @@ export function SectionCard(props: SectionCardProps) {
           <MarkedTextarea
             label={`${name} text`}
             value={section.text}
-            ranges={ranges}
+            marks={layerMarks(ranges)}
             placeholder="Write this section…"
             onChange={(text) => onChange({ text })}
           />

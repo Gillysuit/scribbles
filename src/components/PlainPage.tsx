@@ -1,4 +1,5 @@
 import { PLAIN_TEXT_ID } from "../script/focusSection";
+import { layerMarks } from "../script/marks";
 import { formatTime, type MarkRange } from "../script/timing";
 import { MarkedTextarea } from "./MarkedTextarea";
 
@@ -18,7 +19,7 @@ export function PlainPage({ body, ranges, totalWords, totalSeconds, onChange }: 
         id={PLAIN_TEXT_ID}
         label="Script text"
         value={body}
-        ranges={ranges}
+        marks={layerMarks(ranges)}
         placeholder="Write your intro. Start a line with ## to begin a new section."
         onChange={onChange}
       />

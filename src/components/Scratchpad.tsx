@@ -44,7 +44,7 @@ export function Scratchpad({ name, notes, onChange, onActivate }: ScratchpadProp
       <MarkedTextarea
         label={`${name} scratchpad`}
         value={showBullets(notes)}
-        ranges={[]}
+        marks={[]}
         placeholder="Things to talk about…"
         onChange={handleChange}
         onKeyDown={handleKeyDown}
