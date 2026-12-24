@@ -2,6 +2,7 @@
   "name": "scribbles",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "A desktop editor for YouTube scripts that times each section as you write.",
   "type": "module",
   "scripts": {
