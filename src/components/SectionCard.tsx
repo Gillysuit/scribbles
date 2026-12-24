@@ -132,7 +132,7 @@ export function SectionCard(props: SectionCardProps) {
                   value={section.targetMinutes}
                   min={0.25}
                   max={60}
-                  step={0.5}
+                  step={0.25}
                   onCommit={(targetMinutes) => onChange({ targetMinutes })}
                 />
                 min
