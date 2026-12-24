@@ -64,3 +64,12 @@
   align-items: baseline;
   gap: 12px;
 }
+
+.binder-fixes {
+  padding: 0 6px;
+  border: 1px solid var(--over-border);
+  border-radius: 999px;
+  color: var(--over);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}

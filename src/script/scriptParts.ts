@@ -9,6 +9,8 @@ export type ScriptPart = {
   start: number;
   /** Ticked off as done. Only known in sections view. */
   done: boolean;
+  /** How many highlights are left to fix. Only known in sections view. */
+  fixCount: number;
 };
 
 /** The script's sections, read from whichever representation the current view edits. */
@@ -19,6 +21,7 @@ export function scriptParts(doc: ScriptDoc, mode: ViewMode): ScriptPart[] {
       text: section.text,
       start: 0,
       done: section.done,
+      fixCount: section.fixes.length,
     }));
   }
   return bodyRegions(doc.plainBody).map((region) => ({
@@ -26,6 +29,7 @@ export function scriptParts(doc: ScriptDoc, mode: ViewMode): ScriptPart[] {
     text: doc.plainBody.slice(region.start, region.end),
     start: region.start,
     done: false,
+    fixCount: 0,
   }));
 }
 

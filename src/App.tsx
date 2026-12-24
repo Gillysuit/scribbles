@@ -164,6 +164,7 @@ export function App() {
             title: sectionName(part.title, index),
             seconds: secondsForWords(stats[index].words, wpm),
             done: part.done,
+            fixCount: part.fixCount,
           }))}
           activeIndex={activeIndex}
           wpm={wpm}

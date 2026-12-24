@@ -6,6 +6,7 @@ export type BinderRow = {
   title: string;
   seconds: number;
   done: boolean;
+  fixCount: number;
 };
 
 type BinderProps = {
@@ -53,6 +54,9 @@ export function Binder(props: BinderProps) {
                   onClick={() => props.onSelect(index)}
                 >
                   <span className="binder-title">{row.title}</span>
+                  {row.fixCount > 0 && (
+                    <span className="binder-fixes" title={`${row.fixCount} to fix`}>{row.fixCount}</span>
+                  )}
                   {row.done && <span className="binder-done" title="Done">✓</span>}
                   <span className="binder-time">{formatTime(row.seconds)}</span>
                 </button>
