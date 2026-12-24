@@ -142,9 +142,18 @@
 }
 
 /* Margins on: the pages sit in a centered column, like a document. */
+.sections {
+  --column: 920px;
+}
+
+/* Room for the scratchpad beside a full-width page. */
+.sections.mode-sections {
+  --column: 1200px;
+}
+
 .sections.with-margins > * {
   width: 100%;
-  max-width: 920px;
+  max-width: var(--column);
   margin-inline: auto;
 }
 
@@ -155,7 +164,7 @@
 .sections.with-margins > .add-section {
   width: auto;
   max-width: none;
-  margin-inline: max(0px, (100% - 920px) / 2) auto;
+  margin-inline: max(0px, (100% - var(--column)) / 2) auto;
 }
 
 .plain-page .marked {

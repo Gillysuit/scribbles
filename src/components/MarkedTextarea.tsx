@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { KeyboardEvent, ReactNode } from "react";
 import type { MarkRange } from "../script/timing";
 
 type MarkedTextareaProps = {
@@ -8,7 +8,8 @@ type MarkedTextareaProps = {
   /** The stretches to tint, in order and not overlapping. */
   ranges: MarkRange[];
   placeholder: string;
-  onChange: (value: string) => void;
+  onChange: (value: string, textarea: HTMLTextAreaElement) => void;
+  onKeyDown?: (event: KeyboardEvent<HTMLTextAreaElement>) => void;
 };
 
 function tintedPieces(value: string, ranges: MarkRange[]): ReactNode[] {
@@ -35,7 +36,7 @@ function tintedPieces(value: string, ranges: MarkRange[]): ReactNode[] {
  * in the same grid cell. The copy also sets the height, so the textarea never scrolls.
  */
 export function MarkedTextarea(props: MarkedTextareaProps) {
-  const { id, label, value, ranges, placeholder, onChange } = props;
+  const { id, label, value, ranges, placeholder, onChange, onKeyDown } = props;
 
   return (
     <div className="marked">
@@ -50,7 +51,8 @@ export function MarkedTextarea(props: MarkedTextareaProps) {
         value={value}
         placeholder={placeholder}
         spellCheck
-        onChange={(event) => onChange(event.target.value)}
+        onChange={(event) => onChange(event.target.value, event.target)}
+        onKeyDown={onKeyDown}
       />
     </div>
   );

@@ -7,6 +7,7 @@ import {
   serializeScript,
 } from "./markdown";
 import { splitFrontmatter } from "./frontmatter";
+import { notesFromSections, splitScratchpad } from "./scratchpad";
 import { errorMessage, scriptFiles } from "./scriptFiles";
 import type { Script, Section } from "./scriptModel";
 import { useStoredState } from "./useStoredState";
@@ -27,7 +28,8 @@ function isViewMode(value: unknown): value is ViewMode {
 }
 
 function docFromMarkdown(path: string, markdown: string): ScriptDoc {
-  return { ...parseScript(markdown), path, plainBody: splitFrontmatter(markdown).body };
+  const { body } = splitScratchpad(splitFrontmatter(markdown).body);
+  return { ...parseScript(markdown), path, plainBody: body };
 }
 
 function markdownFromDoc(doc: ScriptDoc, mode: ViewMode): string {
@@ -142,7 +144,8 @@ export function useScriptFile(path: string | null) {
         if (next === "plain") return { ...current, plainBody: bodyFromSections(current.sections) };
         const targets = current.sections.map((section) => section.targetMinutes);
         const done = doneSectionNames(current.sections);
-        return { ...current, sections: sectionsFromBody(current.plainBody, targets, done) };
+        const notes = notesFromSections(current.sections);
+        return { ...current, sections: sectionsFromBody(current.plainBody, targets, done, notes) };
       });
       setStoredMode(next);
     },

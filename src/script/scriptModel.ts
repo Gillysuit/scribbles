@@ -3,6 +3,8 @@ export type Section = {
   /** Empty for text that comes before the first heading. */
   title: string;
   text: string;
+  /** The scratchpad beside the section. Saved under the script, never timed. */
+  notes: string;
   /** A heads-up length for the section, not a limit. */
   targetMinutes: number;
   /** Ticked off as finished. Saved in the file. */
@@ -30,7 +32,7 @@ export function defaultTargetMinutes(index: number): number {
 }
 
 export function newSection(title: string, targetMinutes: number): Section {
-  return { id: crypto.randomUUID(), title, text: "", targetMinutes, done: false, collapsed: false };
+  return { id: crypto.randomUUID(), title, text: "", notes: "", targetMinutes, done: false, collapsed: false };
 }
 
 export function defaultScript(): Script {

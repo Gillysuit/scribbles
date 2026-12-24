@@ -1,0 +1,57 @@
+/* A section's page with its scratchpad on the right, or underneath when there is no room. */
+
+.sections {
+  container-type: inline-size;
+}
+
+.section-row {
+  flex: none;
+  display: grid;
+  gap: 10px;
+}
+
+.section-row > * {
+  min-width: 0;
+}
+
+@container (min-width: 760px) {
+  .section-row:not(.is-collapsed) {
+    grid-template-columns: minmax(0, 1fr) 270px;
+  }
+}
+
+.scratchpad {
+  display: flex;
+  flex-direction: column;
+  background: color-mix(in srgb, var(--paper), var(--window) 55%);
+  border: 1px solid var(--card-border);
+  border-radius: 5px;
+}
+
+.scratchpad:focus-within {
+  border-color: var(--accent);
+}
+
+.scratchpad-head {
+  padding: 6px 12px 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.scratchpad .marked {
+  flex: 1;
+  min-height: 5em;
+  font-family: var(--ui-font);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.scratchpad .marked-backdrop,
+.scratchpad .marked textarea {
+  padding: 5px 12px 10px;
+}
+
+/* A long scratchpad does not stretch the page beside it. */
+.section-row > .section-card {
+  align-self: start;
+}

@@ -7,6 +7,7 @@ import "./styles/summary.css";
 import "./styles/binder.css";
 import "./styles/sections.css";
 import "./styles/marked.css";
+import "./styles/scratchpad.css";
 import "./styles/theme.css";
 import "./styles/packaging.css";
 

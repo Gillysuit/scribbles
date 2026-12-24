@@ -11,6 +11,7 @@ Scripts are plain markdown files in a folder you choose. Pick a folder inside yo
 - **Opening tint.** The words in the first 30 seconds are tinted one color and the words up to 1:00 another, in both views.
 - **Margins.** Centers the text in a column, like a document. Off, the pages use the full width.
 - **Reordering.** The arrows on a section move it up or down. The intro stays first: it cannot be moved or deleted, and nothing moves above it.
+- **Scratchpad.** Each section has a notes box on its right for points you want to cover. A dash and a space starts a bullet, and Enter continues a bulleted or numbered list; Enter on an empty item ends it. Notes are saved with the script but never timed or copied, and they do not show in plain view.
 - **Done and fold.** Each section has a Done tick and a fold arrow, like "Viewed" on a code review. Ticking Done folds the section; you can also fold one without ticking it.
 - **Sidebar.** The scripts in the folder, then the open script's sections with their times. Click the Scripts heading to show only the open script and the ones you have pinned. The button at the left of the toolbar hides the sidebar.
 - **Complete.** The button under the script moves its file, and its thumbnails, to a completed folder you pick once.
@@ -36,12 +37,21 @@ The intro, before any heading.
 ## Second section
 
 Its text.
+
+---
+
+# Scratchpad
+
+## Second section
+
+1. A point to cover
 ```
 
 - The file name is the script's title. Renaming the title in the app renames the file.
 - `section-minutes` is written only when an aim differs from the default.
 - `titles` and `thumbnails` list the primary first. Thumbnail images are copied into a `thumbnails` folder next to the scripts.
 - `done-sections` names the sections ticked as done. A section with no title is listed as "Intro".
+- Everything under the `# Scratchpad` heading at the bottom is notes, one `##` heading per section. It is written only when there are notes. If you rename a section outside the sections view, its notes move to the first section, labeled with the old name.
 - Any other frontmatter is left exactly as it was.
 - Edits save half a second after you stop typing, and when the window loses focus. Coming back to the window reloads the file if it changed on disk.
 
@@ -81,7 +91,7 @@ cd src-tauri && cargo test
 
 ## Layout
 
-- `src/script`: the script model, the markdown format (`markdown.ts`, `frontmatter.ts`), word timing (`timing.ts`), and loading and saving (`useLibrary.ts`, `useScriptFile.ts`).
+- `src/script`: the script model, the markdown format (`markdown.ts`, `frontmatter.ts`, `scratchpad.ts`), word timing (`timing.ts`), and loading and saving (`useLibrary.ts`, `useScriptFile.ts`).
 - `src/script/scriptFiles.ts`: the one interface to storage. `tauriFiles.ts` is real files; `browserFiles.ts` is the browser stand-in.
 - `src/components`: the toolbar, sidebar, section pages, plain page, thumbnail panel and theme picker.
 - `src/theme`: the themes. A theme is six colors; `src/styles/tokens.css` mixes every other color from them.

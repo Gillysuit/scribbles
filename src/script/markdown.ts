@@ -6,10 +6,18 @@ import {
   type Script,
   type Section,
 } from "./scriptModel";
+import {
+  attachNotes,
+  joinScratchpad,
+  notesFromSections,
+  splitScratchpad,
+  type SectionNotes,
+} from "./scratchpad";
 
 /**
  * A script file is plain markdown. Each "## " line starts a section, and text
- * before the first one is the intro. See frontmatter.ts for the lines on top.
+ * before the first one is the intro. See frontmatter.ts for the lines on top
+ * and scratchpad.ts for the notes at the bottom.
  */
 
 const HEADING = /^## +(.*)$/;
@@ -47,8 +55,13 @@ export function doneSectionNames(sections: Section[]): string[] {
   );
 }
 
-export function sectionsFromBody(body: string, targets: number[], doneNames: string[] = []): Section[] {
-  return bodyRegions(body).map((region, index) => {
+export function sectionsFromBody(
+  body: string,
+  targets: number[],
+  doneNames: string[] = [],
+  scratchpad: SectionNotes[] = [],
+): Section[] {
+  const sections = bodyRegions(body).map((region, index) => {
     const done = doneNames.includes(sectionName(region.title, index));
     return {
       ...newSection(region.title, targets[index] ?? defaultTargetMinutes(index)),
@@ -57,18 +70,22 @@ export function sectionsFromBody(body: string, targets: number[], doneNames: str
       collapsed: done,
     };
   });
+  return attachNotes(sections, scratchpad);
 }
 
-/** A first section with no title and no text leaves nothing in the file, so it is not written. */
+/** A first section with no title, text or notes leaves nothing in the file, so it is not written. */
 function writtenSections(sections: Section[]): Section[] {
   const [first, ...rest] = sections;
-  const firstIsBlank = first !== undefined && first.title.trim() === "" && first.text.trim() === "";
+  const firstIsBlank =
+    first !== undefined && [first.title, first.text, first.notes].every((part) => part.trim() === "");
   return firstIsBlank ? rest : sections;
 }
 
 export function bodyFromSections(sections: Section[]): string {
   const blocks = writtenSections(sections).map((section, index) => {
-    const title = section.title.trim() || (index === 0 ? "" : "Untitled section");
+    // An untitled intro needs no heading, unless it has only notes: then the heading keeps its place.
+    const untitled = index === 0 && section.text.trim() !== "" ? "" : sectionName("", index);
+    const title = section.title.trim() || untitled;
     const heading = title === "" ? "" : `## ${title}`;
     return [heading, section.text.trim()].filter((part) => part !== "").join("\n\n");
   });
@@ -76,9 +93,10 @@ export function bodyFromSections(sections: Section[]): string {
 }
 
 export function parseScript(markdown: string): Script {
-  const { body, frontmatter } = splitFrontmatter(markdown);
+  const { body: content, frontmatter } = splitFrontmatter(markdown);
+  const { body, scratchpad } = splitScratchpad(content);
   return {
-    sections: sectionsFromBody(body, frontmatter.targets, frontmatter.doneSections),
+    sections: sectionsFromBody(body, frontmatter.targets, frontmatter.doneSections, scratchpad),
     titles: frontmatter.titles,
     thumbnails: frontmatter.thumbnails,
     extraFrontmatter: frontmatter.extra,
@@ -98,5 +116,6 @@ export function serializeScript(script: Script, plainBody?: string): string {
     doneSections: doneSectionNames(written),
     extra: script.extraFrontmatter,
   };
-  return joinFrontmatter(frontmatter, plainBody ?? bodyFromSections(script.sections));
+  const body = plainBody ?? bodyFromSections(script.sections);
+  return joinFrontmatter(frontmatter, joinScratchpad(body, notesFromSections(written)));
 }
